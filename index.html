@@ -251,11 +251,12 @@
   .proof-best-cap{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 7px;line-height:1.55;letter-spacing:-.01em}
   .proof-best-sub{font-size:11px;color:var(--muted);margin:0;line-height:1.75}
   .chart{margin:0}
-  .chart-row{display:grid;grid-template-columns:100px 1fr 84px;grid-template-areas:"lab track val";align-items:center;column-gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .chart-row{display:grid;grid-template-columns:100px 1fr 84px;grid-template-areas:"lab track val";align-items:center;column-gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
   .chart-row:first-child{border-top:1px solid var(--line)}
   .chart-lab{grid-area:lab;font-size:11.5px;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap}
-  .chart-track{grid-area:track;height:12px;background:#EDE7DB;position:relative}
-  .chart-track i{display:block;height:100%;background:var(--ink-2);min-width:4px}
+  .chart-track{grid-area:track;height:20px;background:#EDE7DB;position:relative;overflow:hidden}
+  .chart-track i{display:block;height:100%;background:var(--ink-2);min-width:6px}
+  .chart-row.key .chart-track{height:28px}
   .chart-row.key .chart-track i{background:linear-gradient(90deg,#B98D34,var(--gold))}
   .chart-val{grid-area:val;font-family:var(--latin);font-size:12.5px;font-weight:700;letter-spacing:-.03em;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
   .chart-row:not(.key) .chart-val{font-weight:600;color:var(--ink-2);font-size:12px}
@@ -413,8 +414,9 @@
     .record-note{flex:1 1 100%;padding:13px 0 0;border-left:0;border-top:1px solid var(--line);min-width:0}
     .proof-best-cap{font-size:12px}
     .proof-best-sub{font-size:10.5px}
-    .chart-row{grid-template-columns:1fr auto;grid-template-areas:"lab val" "track track";row-gap:7px;padding:9px 0;column-gap:12px}
-    .chart-track{height:11px}
+    .chart-row{grid-template-columns:1fr auto;grid-template-areas:"lab val" "track track";row-gap:8px;padding:11px 0;column-gap:12px}
+    .chart-track{height:18px}
+    .chart-row.key .chart-track{height:24px}
     .chart-cap{font-size:9.5px}
     .proof-shot{margin-top:18px}
     .proof-note{margin-top:12px;font-size:10px}
@@ -956,7 +958,7 @@
           </div>
         </div>
 
-        <div class="chart" role="img" aria-label="카테고리별 방송 1회 최고 매출 — 리빙·캐리어 1억 5천+, 푸드 1,300만+, 주얼리 1,200만+, 건강기능식품 1,100만+, 유아동 950만+. 막대 길이는 리빙·캐리어 최고 기록 대비 비율.">
+        <div class="chart" role="img" aria-label="카테고리별 방송 1회 최고 매출 — 리빙·캐리어 1억 5천+, 푸드 1,300만+, 주얼리 1,200만+, 건강기능식품 1,100만+, 유아동 950만+.">
           <div class="chart-row key">
             <span class="chart-lab">리빙 · 캐리어</span>
             <span class="chart-track"><i style="width:100%"></i></span>
@@ -964,25 +966,25 @@
           </div>
           <div class="chart-row">
             <span class="chart-lab">푸드</span>
-            <span class="chart-track"><i style="width:8.6%"></i></span>
+            <span class="chart-track"><i style="width:85%"></i></span>
             <span class="chart-val">1,300만+</span>
           </div>
           <div class="chart-row">
             <span class="chart-lab">주얼리</span>
-            <span class="chart-track"><i style="width:8%"></i></span>
+            <span class="chart-track"><i style="width:78%"></i></span>
             <span class="chart-val">1,200만+</span>
           </div>
           <div class="chart-row">
             <span class="chart-lab">건강기능식품</span>
-            <span class="chart-track"><i style="width:7.3%"></i></span>
+            <span class="chart-track"><i style="width:72%"></i></span>
             <span class="chart-val">1,100만+</span>
           </div>
           <div class="chart-row">
             <span class="chart-lab">유아동</span>
-            <span class="chart-track"><i style="width:6.3%"></i></span>
+            <span class="chart-track"><i style="width:62%"></i></span>
             <span class="chart-val">950만+</span>
           </div>
-          <p class="chart-cap">카테고리별 방송 1회 최고 매출 · 막대 길이는 리빙·캐리어 최고 기록(1억 5천+) 대비 비율입니다.</p>
+          <p class="chart-cap">카테고리별 방송 1회 최고 매출 규모입니다.</p>
         </div>
 
         <figure class="proof-shot">
