@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>60FOCUS LIVE 셀러 배너 PRO</title>
+<meta name="description" content="60FOCUS LIVE 셀러 배너 PRO — 쿠팡·네이버·카카오 라이브 규격에 맞춘 판매 배너를 브라우저에서 바로 만들고 고화질 PNG로 저장하는 웹툴.">
+<meta name="theme-color" content="#11100F">
+<meta property="og:title" content="60FOCUS LIVE 셀러 배너 PRO">
+<meta property="og:description" content="플랫폼 규격 · 심의 체크 · 사진 합성까지 한 번에. 라이브 배너 제작 웹툴.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmsrud3770-create.github.io/saimdang-ai/60focus/banner-pro/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E0A95E'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%231A140C'%3E60%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700;800;900&family=Jua&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#11100F; --bg2:#1B1916; --panel:#1C1A17; --panel2:#25221D;
+  --line:#302C26; --input:#141311;
+  --ink:#F4EFE6; --ink2:#B2A99B; --ink3:#776F64;
+  --acc:#E0A95E; --accInk:#1A140C;
+  --warn:#F59E0B; --warnBg:rgba(245,158,11,.14);
+  --ok:#34D399;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    color-scheme: light;
+    --bg:#F5F0E6; --bg2:#EAE2D3; --panel:#FFFDF9; --panel2:#F3EDE2;
+    --line:#DFD6C5; --input:#FFFFFF;
+    --ink:#26211C; --ink2:#685F54; --ink3:#998E80;
+    --acc:#A86B1A; --accInk:#FFF9F0;
+    --warn:#B45309; --warnBg:rgba(180,83,9,.1);
+    --ok:#059669;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{min-height:100svh;background:radial-gradient(120% 50% at 50% 0%,var(--bg2),var(--bg) 60%);padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+
+.top{position:sticky;top:0;z-index:30;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(to bottom,var(--bg) 78%,transparent);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto}
+.brand-l{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#F0C98D,#B87728);color:#1A140C;font-weight:900;font-size:13px;letter-spacing:-.04em}
+.brand h1{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.brand p{margin:2px 0 0;font-size:10.5px;font-weight:700;color:var(--ink3)}
+.pro-badge{font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--acc);color:var(--accInk);letter-spacing:.03em;white-space:nowrap}
+
+.app{max-width:1100px;margin:0 auto;padding:8px 14px 0;display:grid;gap:12px}
+.col{min-width:0}
+.stage-col{position:sticky;top:52px;z-index:25}
+@media (min-width:860px){
+  .app{grid-template-columns:minmax(300px,370px) minmax(360px,1fr);gap:22px;padding:18px 20px 0;align-items:start}
+  .stage-col{top:76px}
+}
+
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tag{font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--panel2);color:var(--ink2);border:1px solid var(--line)}
+.chip{font:inherit;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);background:rgba(224,169,94,.1)}
+
+.frame{position:relative;width:min(100%,calc(30svh * 9 / 16));aspect-ratio:9/16;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.32),0 0 0 1px var(--line)}
+@media (min-width:860px){.frame{width:min(100%,calc(58svh * 9 / 16));border-radius:12px}}
+.checker{position:absolute;inset:0;background-color:#181818;background-image:repeating-conic-gradient(#272727 0% 25%,#181818 0% 50%);background-size:18px 18px}
+#preview{position:absolute;inset:0;width:100%;height:100%;display:block}
+.guides{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .15s}
+.guides.on{opacity:1}
+.g-top{position:absolute;left:0;right:0;top:15%;height:1.5px;background:rgba(245,158,11,.9)}
+.g-bot{position:absolute;left:0;right:0;bottom:29%;height:1.5px;background:rgba(52,211,153,.9)}
+.g-lbl{position:absolute;right:4px;font-size:8px;font-weight:800;line-height:1.15;padding:2px 5px;border-radius:4px;color:#111;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.g-lbl.t{top:calc(15% - 15px);background:rgba(245,158,11,.92)}
+.g-lbl.b{bottom:calc(29% - 15px);background:rgba(52,211,153,.92)}
+.caption{margin:9px 0 0;font-size:10.5px;font-weight:700;color:var(--ink3);text-align:center}
+
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media (min-width:480px){.tabs{grid-template-columns:repeat(3,1fr)}}
+.tab{font:inherit;font-size:12px;font-weight:800;padding:10px 8px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);cursor:pointer;text-align:center}
+.tab.on{border-color:var(--acc);color:var(--ink);background:rgba(224,169,94,.14)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:11px;display:grid;gap:10px}
+.sec-title{font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:.02em;margin:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media (max-width:420px){.row4{grid-template-columns:repeat(2,1fr)}}
+
+.btn-opt{font:inherit;padding:8px 8px;border-radius:11px;border:1px solid var(--line);background:var(--input);color:var(--ink2);font-size:11.5px;font-weight:800;cursor:pointer;text-align:center}
+.btn-opt.on{border-color:var(--acc);color:var(--acc);background:rgba(224,169,94,.12)}
+
+.swatch{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-radius:11px;border:1px solid var(--line);background:var(--input);color:var(--ink2);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.swatch.on{border-color:var(--acc);color:var(--ink);background:rgba(224,169,94,.12)}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.25);flex:0 0 auto}
+
+label.fld{display:grid;gap:5px}
+label.fld span{font-size:11px;font-weight:800;color:var(--ink2)}
+input[type=text],textarea{width:100%;font:inherit;font-size:13px;font-weight:600;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:var(--input);color:var(--ink);outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:68px;line-height:1.45}
+
+.upload-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:var(--panel2)}
+.upload-box input{display:none}
+.up-btn{font:inherit;font-size:11.5px;font-weight:800;padding:7px 12px;border-radius:9px;border:none;background:var(--acc);color:var(--accInk);cursor:pointer}
+.up-clear{font:inherit;font-size:11px;font-weight:700;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer}
+
+.audit{padding:10px 12px;border-radius:12px;font-size:11.5px;line-height:1.45;font-weight:700}
+.audit.ok{background:rgba(52,211,153,.1);color:var(--ok);border:1px solid rgba(52,211,153,.28)}
+.audit.warn{background:var(--warnBg);color:var(--warn);border:1px solid rgba(245,158,11,.35)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+.bar-in{max-width:1100px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.dl-btn{flex:1;font:inherit;font-size:14px;font-weight:800;padding:13px 16px;border-radius:14px;border:none;background:linear-gradient(135deg,#EFC88A,#C7832B);color:#1A140C;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.ask-btn{font:inherit;font-size:12px;font-weight:800;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;white-space:nowrap}
+.dl-btn[disabled]{background:var(--panel);color:var(--muted);box-shadow:none;border:1px solid var(--line);cursor:not-allowed}
+.prev-badge{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.02em;color:#FFF4E0;background:rgba(20,14,8,.72)}
+.prev-badge[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="brand-l">
+      <div class="mark">60</div>
+      <div>
+        <h1>60FOCUS LIVE 셀러 배너 PRO</h1>
+        <p>규격 맞춤 · 심의 체크 · 사진 합성 올인원</p>
+      </div>
+    </div>
+    <span class="pro-badge">SELLER PRO</span>
+  </div>
+</header>
+
+<main class="app">
+  <section class="col stage-col">
+    <div class="stage">
+      <div class="stage-head">
+        <span class="tag" id="specTag">쿠팡라이브 전용</span>
+        <button class="chip" id="guideBtn" type="button" aria-pressed="true">안전영역 가이드 ON</button>
+      </div>
+      <div class="frame">
+        <div class="checker"></div>
+        <canvas id="preview"></canvas>
+        <div class="prev-badge" id="prevBadge">미리보기 전용 · 저장은 티켓 1장</div>
+        <div class="guides on" id="guides">
+          <div class="g-top"></div><span class="g-lbl t">로고 보호선</span>
+          <div class="g-bot"></div><span class="g-lbl b">채팅창 영역 · 비움</span>
+        </div>
+      </div>
+      <p class="caption" id="stageCap">하단 투명 반배너·상단 데코는 체크무늬 영역이 투명 PNG로 저장됩니다.</p>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="tabs" id="modeTabs">
+      <button class="tab on" data-mode="cover">풀배너 · 표지</button>
+      <button class="tab" data-mode="price">풀배너 · 가격표</button>
+      <button class="tab" data-mode="feature">풀배너 · 상품특징</button>
+      <button class="tab" data-mode="benefit">풀배너 · 오늘혜택</button>
+      <button class="tab" data-mode="review">풀배너 · 리뷰</button>
+      <button class="tab" data-mode="half">반배너 (하단투명)</button>
+      <button class="tab" data-mode="deco">상단 데코</button>
+    </div>
+
+    <div class="card" id="halfWrap" style="display:none;border-color:var(--acc)">
+      <p class="sec-title" style="color:var(--acc)">반배너 하단 마감 선택</p>
+      <div class="row2" id="halfBtns">
+        <button class="btn-opt on" data-half="card">깔끔 일자 컷 (그라데이션 X)</button>
+        <button class="btn-opt" data-half="fade">하단 반투명 그라데이션</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="sec-title">🎟️ 티켓 코드 등록 (저장 시 1장 차감)</p>
+      <div class="row2" style="grid-template-columns:1fr auto">
+        <input type="text" id="ticketIn" placeholder="티켓 코드 입력">
+        <button class="up-btn" id="ticketBtn" type="button" style="white-space:nowrap">코드 등록</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;color:var(--acc)" id="ticketStatus">남은 저장 티켓: 0장 (코드 등록 시 워터마크 해제)</div>
+    </div>
+
+    <div class="card">
+      <p class="sec-title">송출 플랫폼 &amp; 컬러 테마</p>
+      <div class="row3" id="platBtns">
+        <button class="btn-opt on" data-plat="coupang">쿠팡라이브</button>
+        <button class="btn-opt" data-plat="naver">네이버</button>
+        <button class="btn-opt" data-plat="kakao">카카오</button>
+      </div>
+      <div class="row3" id="themeBtns">
+        <button class="swatch on" data-theme="creamgreen"><span class="dot" style="background:#14452F"></span>크림·딥그린</button>
+        <button class="swatch" data-theme="butter"><span class="dot" style="background:#E6C25C"></span>버터 옐로우</button>
+        <button class="swatch" data-theme="pink"><span class="dot" style="background:#F2B8C6"></span>소프트 핑크</button>
+        <button class="swatch" data-theme="red"><span class="dot" style="background:#991B1B"></span>딥레드 특가</button>
+        <button class="swatch" data-theme="black"><span class="dot" style="background:#111827"></span>시크 블랙</button>
+      </div>
+      <p class="sec-title" style="margin-top:4px">겉 배경 시즌 무드</p>
+      <div class="row4" id="iconBtns">
+        <button class="btn-opt on" data-icon="none">깔끔 (없음)</button>
+        <button class="btn-opt" data-icon="xmas">🎄 크리스마스</button>
+        <button class="btn-opt" data-icon="yearend">🥂 연말 파티</button>
+        <button class="btn-opt" data-icon="winter">☃️ 귀여운 겨울</button>
+      </div>
+      <div id="bgWrap">
+        <p class="sec-title" style="margin-top:4px">풀배너 배경 스타일</p>
+        <div class="row3" id="bgBtns">
+          <button class="btn-opt on" data-bg="grad">그라데이션</button>
+          <button class="btn-opt" data-bg="solid">깔끔 단색</button>
+          <button class="btn-opt" data-bg="pattern">도트 패턴</button>
+        </div>
+      </div>
+      <p class="sec-title" style="margin-top:4px">글씨체 (2종) &amp; 카드 모양</p>
+      <div class="row2" id="fontBtns">
+        <button class="btn-opt on" data-font="Pretendard">깔끔 고딕체</button>
+        <button class="btn-opt" data-font="Hahmlet">감성 명조체</button>
+      </div>
+      <div class="row4" id="shapeBtns">
+        <button class="btn-opt on" data-shape="round">둥근 카드</button>
+        <button class="btn-opt" data-shape="sharp">직각 모던</button>
+        <button class="btn-opt" data-shape="outline">라인 테두리</button>
+        <button class="btn-opt" data-shape="soft">그림자 소프트</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="sec-title">상단 LOGO &amp; 제품 사진 넣기 (흰 배경 자동 누끼 지원)</p>
+      <div class="upload-box">
+        <span style="font-size:12px;font-weight:700;color:var(--ink2)" id="logoLabel">LOGO (미등록 시 아래 대체 문구 사용)</span>
+        <div style="display:flex;gap:6px">
+          <label class="up-btn">LOGO 선택<input type="file" id="logoIn" accept="image/*"></label>
+          <button class="up-clear" id="logoClear" type="button">삭제</button>
+        </div>
+      </div>
+      <div class="row4" id="logoAltBtns">
+        <button class="btn-opt on" data-alt="LOGO">LOGO 표시</button>
+        <button class="btn-opt" data-alt="오늘만 특가">오늘만 특가</button>
+        <button class="btn-opt" data-alt="쿠팡 라이브">쿠팡 라이브</button>
+        <button class="btn-opt" data-alt="네이버 쇼핑라이브">네쇼라</button>
+      </div>
+      <div class="upload-box">
+        <span style="font-size:12px;font-weight:700;color:var(--ink2)" id="fileLabel">기본 샘플 적용 중 (내 제품 사진 올리기)</span>
+        <div style="display:flex;gap:6px">
+          <label class="up-btn">사진 선택<input type="file" id="photoIn" accept="image/*"></label>
+          <button class="up-clear" id="photoClear" type="button">초기화</button>
+        </div>
+      </div>
+      <button class="btn-opt" id="nukkiBtn" type="button">✨ 로고·사진 흰 배경 투명(누끼) OFF</button>
+    </div>
+
+    <div class="card">
+      <p class="sec-title">문구 입력 (입력 즉시 미리보기 &amp; 심의 체크)</p>
+      <label class="fld"><span>상단 태그 / 브랜드명</span><input type="text" id="inBrand" value="60FOCUS LIVE · 오늘만 특가"></label>
+      <label class="fld"><span>큰 제목 (2줄 이내 권장)</span><textarea id="inTitle" rows="2">산지 직송 제주 로얄조생귤
+방송 중 역대급 구성</textarea></label>
+      <div class="row2">
+        <label class="fld"><span>정가 (취소선)</span><input type="text" id="inOrig" value="25,900원"></label>
+        <label class="fld"><span>방송 최종가</span><input type="text" id="inSale" value="16,900원"></label>
+      </div>
+      <label class="fld"><span>핵심 혜택 / 리뷰 내용 (줄바꿈 구분)</span><textarea id="inBody" rows="3">알림받기 10% + 라방 추가 할인 적용
+당일 수확 · 무료배송 출발
+"과즙이 톡 터지고 새콤달콤해요" (김○○ 님)</textarea></label>
+      <label class="fld"><span>하단 한 줄 배지</span><input type="text" id="inBadge" value="스토어 알림받기 누르고 쿠폰 받기"></label>
+
+      <div class="audit ok" id="auditBox">✅ 심의 통과: 과대광고·금지 표현이 감지되지 않았어요.</div>
+    </div>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <button class="dl-btn" id="dlBtn" type="button">고화질 PNG 저장하기</button>
+    <a class="ask-btn" href="https://dmsrud3770-create.github.io/saimdang-ai/">기획·대행 문의</a>
+  </div>
+</div>
+
+<script>
+const THEMES = {
+  creamgreen:{name:'크림·딥그린', bg1:'#FCF6E8', bg2:'#F2E5CA', card:'#FFFFFF', acc:'#14452F', acc2:'#D94E18', ink:'#1E1B18', sub:'#5B5347', pillInk:'#FFFFFF', topInk:'#14452F', topTitle:'#1E1B18'},
+  butter:{name:'버터 옐로우', bg1:'#FBF5E0', bg2:'#F4E3B0', card:'#FFFFFF', acc:'#1F4E34', acc2:'#C69836', ink:'#2C2218', sub:'#604E34', pillInk:'#FFFFFF', topInk:'#1F4E34', topTitle:'#2C2218'},
+  pink:{name:'소프트 핑크', bg1:'#FFF5F7', bg2:'#FBE2E8', card:'#FFFFFF', acc:'#881337', acc2:'#E11D48', ink:'#2A1820', sub:'#704B58', pillInk:'#FFFFFF', topInk:'#881337', topTitle:'#2A1820'},
+  red:{name:'딥레드 특가', bg1:'#A3161B', bg2:'#6E0B10', card:'#FFFFFF', acc:'#8E1118', acc2:'#D92D20', ink:'#1E1B18', sub:'#5B5347', pillInk:'#FFFFFF', topInk:'#FFE4E6', topTitle:'#FFFFFF'},
+  black:{name:'시크 블랙', bg1:'#1F2024', bg2:'#09090B', card:'#FFFFFF', acc:'#18181B', acc2:'#D97706', ink:'#18181B', sub:'#52525B', pillInk:'#FFFFFF', topInk:'#FBBF24', topTitle:'#FFFFFF'}
+};
+const BANNED = [
+  {w:'최고', tip:'"인기", "대표"로 순화 권장'},
+  {w:'1위', tip:'공식 기관·기간 근거 없으면 심의 주의'},
+  {w:'완치', tip:'의약품 오인 금지 ("도움", "케어" 권장)'},
+  {w:'치료', tip:'의약품 오인 금지 ("관리", "케어" 권장)'},
+  {w:'예방', tip:'질병 예방 표현 금지'},
+  {w:'100%', tip:'"전량", "꼼꼼한" 등 객관 표현 권장'},
+  {w:'무조건', tip:'단정적 표현 지양'},
+  {w:'기적', tip:'과장 광고 위험 ("변화", "만족")'},
+  {w:'특효', tip:'기능성 오인 표현 금지'},
+  {w:'최저가', tip:'기준 시점·출처 명시 필수 ("방송 특가" 권장)'}
+];
+
+let state = {mode:'cover', plat:'coupang', theme:'creamgreen', bg:'grad', font:'Pretendard', shape:'round', icon:'none', half:'card', logoAlt:'LOGO', nukki:false, guides:true, userImg:null, nukkiImg:null, logoImg:null, logoNukki:null, tickets:0, used:[]};
+const CODES = {'60F-TEST1':1, '60F-TEST5':5, '60F-TEST10':10, '60F-TEST15':15, '60F-5Q7K2':5, '60F-SJ1207':5};
+const cvs = document.getElementById('preview');
+const ctx = cvs.getContext('2d');
+
+function saveLocal(){
+  try{
+    localStorage.setItem('sb_pro_mode', state.mode);
+    localStorage.setItem('sb_pro_plat', state.plat);
+    localStorage.setItem('sb_pro_theme', state.theme);
+    localStorage.setItem('sb_pro_bg', state.bg);
+    localStorage.setItem('sb_pro_font', state.font);
+    localStorage.setItem('sb_pro_shape', state.shape);
+    localStorage.setItem('sb_pro_icon', state.icon);
+    localStorage.setItem('sb_pro_half', state.half);
+    localStorage.setItem('sb_pro_tickets', String(state.tickets));
+    localStorage.setItem('sb_pro_used', JSON.stringify(state.used));
+  }catch(e){}
+}
+function loadLocal(){
+  try{
+    state.mode = localStorage.getItem('sb_pro_mode') || 'cover';
+    state.plat = localStorage.getItem('sb_pro_plat') || 'coupang';
+    state.theme = localStorage.getItem('sb_pro_theme') || 'creamgreen';
+    state.bg = localStorage.getItem('sb_pro_bg') || 'grad';
+    state.font = localStorage.getItem('sb_pro_font') || 'Pretendard';
+    state.shape = localStorage.getItem('sb_pro_shape') || 'round';
+    state.icon = localStorage.getItem('sb_pro_icon') || 'none';
+    state.half = localStorage.getItem('sb_pro_half') || 'card';
+    state.tickets = parseInt(localStorage.getItem('sb_pro_tickets') || '0', 10) || 0;
+    state.used = JSON.parse(localStorage.getItem('sb_pro_used') || '[]');
+  }catch(e){}
+}
+
+function makeNukki(img){
+  const oc = document.createElement('canvas');
+  oc.width = img.width; oc.height = img.height;
+  const octx = oc.getContext('2d');
+  octx.drawImage(img, 0, 0);
+  const id = octx.getImageData(0, 0, oc.width, oc.height);
+  const d = id.data;
+  for(let i=0; i<d.length; i+=4){
+    const r=d[i], g=d[i+1], b=d[i+2];
+    const minc = Math.min(r,g,b);
+    if(minc > 235){
+      d[i+3] = 0;
+    }else if(minc > 210){
+      d[i+3] = Math.round(((235 - minc) / 25) * d[i+3]);
+    }
+  }
+  octx.putImageData(id, 0, 0);
+  return oc;
+}
+
+function rrect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+}
+
+function drawLines(lines, x, y, lh, maxW){
+  lines.forEach((ln, i)=>{
+    ctx.fillText(ln, x, y + i * lh, maxW);
+  });
+}
+
+function checkAudit(){
+  const txt = [
+    document.getElementById('inBrand').value,
+    document.getElementById('inTitle').value,
+    document.getElementById('inBody').value,
+    document.getElementById('inBadge').value
+  ].join(' ');
+  const hits = BANNED.filter(b => txt.includes(b.w));
+  const box = document.getElementById('auditBox');
+  if(!hits.length){
+    box.className = 'audit ok';
+    box.textContent = '✅ 심의 통과: 과대광고·금지 표현이 감지되지 않았어요.';
+  }else{
+    box.className = 'audit warn';
+    box.innerHTML = '⚠️ 심의 주의 단어 감지: ' + hits.map(h=>`<b>"${h.w}"</b> (${h.tip})`).join(' · ');
+  }
+}
+
+function drawDefaultProduct(cx, cy, s, th){
+  ctx.save();
+  ctx.fillStyle = th.bg2;
+  rrect(cx - s/2, cy - s/2, s, s, s*0.08);
+  ctx.fill();
+  ctx.fillStyle = th.acc;
+  ctx.beginPath();
+  ctx.arc(cx, cy - s*0.04, s*0.24, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = th.acc2;
+  ctx.beginPath();
+  ctx.arc(cx + s*0.1, cy + s*0.08, s*0.14, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = th.sub;
+  ctx.font = `700 ${Math.round(s*0.08)}px Pretendard,sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('상품 사진 영역', cx, cy + s*0.35);
+  ctx.restore();
+}
+
+function drawProductPhoto(cx, cy, s, th){
+  const srcImg = state.nukki ? state.nukkiImg : state.userImg;
+  if(!srcImg){ drawDefaultProduct(cx, cy, s, th); return; }
+  const img = srcImg;
+  const ir = img.width / img.height;
+  let sx=0, sy=0, sw=img.width, sh=img.height;
+  if(ir > 1){ sw = img.height; sx = (img.width - sw)/2; }
+  else{ sh = img.width; sy = (img.height - sh)/2; }
+  ctx.save();
+  rrect(cx - s/2, cy - s/2, s, s, s*0.08);
+  ctx.clip();
+  ctx.drawImage(img, sx, sy, sw, sh, cx - s/2, cy - s/2, s, s);
+  ctx.restore();
+}
+
+function drawTopLogo(sc, W, th, F){
+  const src = state.nukki ? state.logoNukki : state.logoImg;
+  const cx = state.plat === 'naver' ? (W * 0.54) : (W * 0.5);
+  const cy = 295*sc;
+  if(src){
+    const maxW = 340*sc, maxH = 74*sc;
+    const r = Math.min(maxW / src.width, maxH / src.height);
+    const dw = src.width * r, dh = src.height * r;
+    ctx.save();
+    ctx.drawImage(src, cx - dw/2, cy - dh/2, dw, dh);
+    ctx.restore();
+    return;
+  }
+  if(state.logoAlt === 'LOGO'){
+    // 미리보기/자리 안내용 점선 LOGO 박스
+    ctx.save();
+    ctx.strokeStyle = th.topInk || th.acc;
+    ctx.globalAlpha = 0.55;
+    ctx.setLineDash([8*sc, 6*sc]);
+    ctx.lineWidth = 2.5*sc;
+    rrect(cx - 110*sc, cy - 28*sc, 220*sc, 56*sc, 14*sc);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = th.topInk || th.acc;
+    ctx.font = `900 ${Math.round(28*sc)}px ${F}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('LOGO', cx, cy + 1*sc);
+    ctx.restore();
+  }else if(state.logoAlt){
+    ctx.save();
+    ctx.fillStyle = th.topTitle || th.ink;
+    ctx.font = `900 ${Math.round(36*sc)}px ${F}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(state.logoAlt, cx, cy, 420*sc);
+    ctx.restore();
+  }
+}
+
+function render(){
+  const W = state.plat === 'naver' ? 720 : 1080;
+  const H = state.plat === 'naver' ? 1280 : 1920;
+  const sc = W / 1080;
+  cvs.width = W; cvs.height = H;
+  ctx.clearRect(0,0,W,H);
+
+  const th = THEMES[state.theme];
+  const F = `"${state.font}",Pretendard,sans-serif`;
+  const rad = state.shape === 'sharp' ? 10 : state.shape === 'round' ? 42 : 34;
+  const brand = document.getElementById('inBrand').value.trim();
+  const titleLines = document.getElementById('inTitle').value.split('\n').slice(0,2);
+  const orig = document.getElementById('inOrig').value.trim();
+  const sale = document.getElementById('inSale').value.trim();
+  const bodyLines = document.getElementById('inBody').value.split('\n').filter(Boolean).slice(0,5);
+  const badge = document.getElementById('inBadge').value.trim();
+
+  const isTransparent = (state.mode === 'half' || state.mode === 'deco');
+  if(!isTransparent){
+    if(state.bg === 'solid'){
+      ctx.fillStyle = th.bg1;
+      ctx.fillRect(0,0,W,H);
+    }else{
+      const g = ctx.createLinearGradient(0,0,0,H);
+      g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,W,H);
+    }
+    if(state.bg === 'pattern'){
+      ctx.fillStyle = state.theme === 'black' ? 'rgba(251,191,36,0.14)' : (th.acc + '14');
+      for(let py=40*sc; py<H; py+=64*sc){
+        for(let px=40*sc; px<W; px+=64*sc){
+          ctx.beginPath(); ctx.arc(px, py, 4*sc, 0, Math.PI*2); ctx.fill();
+        }
+      }
+    }
+    if(state.theme === 'black'){
+      // 시크 블랙 전용 고급 샴페인 골드·화이트 반짝반짝 스파클
+      const pts = [
+        [150,210,18,'#FDE68A'], [920,230,15,'#FFFFFF'], [210,430,10,'#F59E0B'],
+        [870,410,12,'#FDE68A'], [170,1380,14,'#FDE68A'], [910,1400,16,'#FFFFFF'],
+        [240,1470,9,'#F59E0B'], [840,1480,10,'#FDE68A']
+      ];
+      pts.forEach(([sx,sy,sr,scol])=>{
+        ctx.save(); ctx.globalAlpha = 0.82;
+        drawSparkle(sx*sc, sy*sc, sr*sc, scol);
+        ctx.restore();
+      });
+    }
+  }
+
+  function drawCardBox(x,y,w,h,r){
+    ctx.save();
+    if(state.shape === 'soft'){
+      ctx.shadowColor = 'rgba(0,0,0,0.16)';
+      ctx.shadowBlur = 32*sc;
+      ctx.shadowOffsetY = 10*sc;
+    }
+    ctx.fillStyle = th.card;
+    rrect(x,y,w,h,r*sc);
+    ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    if(state.shape === 'outline'){
+      ctx.strokeStyle = th.acc;
+      ctx.lineWidth = 4*sc;
+      rrect(x,y,w,h,r*sc);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  // 귀여운 시즌 벡터 일러스트 그리기 (이모지 의존 X — 모든 기기 100% 선명하게 출력)
+  function drawStar(cx, cy, r, color){
+    ctx.save(); ctx.fillStyle = color; ctx.beginPath();
+    for(let i=0;i<10;i++){
+      const ang = -Math.PI/2 + i*Math.PI/5;
+      const rad = i%2===0 ? r : r*0.45;
+      const px = cx + Math.cos(ang)*rad, py = cy + Math.sin(ang)*rad;
+      if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function drawTree(cx, cy, s){
+    ctx.save();
+    // 아까 예시처럼 별·방울 없는 깔끔한 단색 실루엣 트리로 은은하게
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = state.theme === 'red' ? '#0F3D24' : (state.theme === 'creamgreen' ? '#14452F' : '#1F5137');
+    ctx.beginPath(); ctx.moveTo(cx, cy-32*s); ctx.lineTo(cx-20*s, cy-6*s); ctx.lineTo(cx+20*s, cy-6*s); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx, cy-18*s); ctx.lineTo(cx-26*s, cy+9*s); ctx.lineTo(cx+26*s, cy+9*s); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx, cy-3*s); ctx.lineTo(cx-32*s, cy+24*s); ctx.lineTo(cx+32*s, cy+24*s); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function drawSnowman(cx, cy, s){
+    ctx.save();
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2*s;
+    ctx.beginPath(); ctx.arc(cx, cy+14*s, 18*s, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy-10*s, 13*s, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    // 빨간 목도리 & 모자
+    ctx.fillStyle = '#EF4444';
+    rrect(cx-13*s, cy+1*s, 26*s, 6*s, 3*s); ctx.fill();
+    ctx.fillStyle = '#1E293B';
+    ctx.fillRect(cx-12*s, cy-23*s, 24*s, 4*s);
+    ctx.fillRect(cx-8*s, cy-33*s, 16*s, 11*s);
+    // 눈 & 당근 코
+    ctx.fillStyle = '#1E293B';
+    ctx.beginPath(); ctx.arc(cx-4*s, cy-12*s, 2*s, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx+4*s, cy-12*s, 2*s, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#F97316';
+    ctx.beginPath(); ctx.moveTo(cx, cy-9*s); ctx.lineTo(cx+8*s, cy-7*s); ctx.lineTo(cx, cy-5*s); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function drawSparkle(cx, cy, r, color){
+    ctx.save(); ctx.fillStyle = color; ctx.beginPath();
+    ctx.moveTo(cx, cy-r); ctx.quadraticCurveTo(cx, cy, cx+r, cy);
+    ctx.quadraticCurveTo(cx, cy, cx, cy+r);
+    ctx.quadraticCurveTo(cx, cy, cx-r, cy);
+    ctx.quadraticCurveTo(cx, cy, cx, cy-r);
+    ctx.fill(); ctx.restore();
+  }
+  function drawSnowflake(cx, cy, r, color){
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = Math.max(2, r*0.18); ctx.lineCap = 'round';
+    for(let i=0;i<3;i++){
+      const a = i*Math.PI/3;
+      ctx.beginPath();
+      ctx.moveTo(cx-Math.cos(a)*r, cy-Math.sin(a)*r);
+      ctx.lineTo(cx+Math.cos(a)*r, cy+Math.sin(a)*r);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // 겉 배경 가장자리 시즌 장식 (큰 흰 카드 바깥 프레임에 은은하게 묻어나는 패턴, maxY로 반배너 투명영역 침범 방지)
+  function drawOuterSeason(iconMode, maxY){
+    if(iconMode === 'none') return;
+    ctx.save();
+    if(maxY){
+      ctx.beginPath(); ctx.rect(0, 0, W, maxY); ctx.clip();
+    }
+    if(iconMode === 'xmas'){
+      // 겉 배경 좌우 가장자리에만 단색 트리가 살짝 걸쳐서 묻어나오는 느낌
+      const trees = [
+        [34*sc, 430*sc, 2.5], [W-34*sc, 320*sc, 2.3],
+        [28*sc, 980*sc, 2.7], [W-30*sc, 860*sc, 2.4],
+        [36*sc, 1460*sc, 2.4], [W-32*sc, 1360*sc, 2.6]
+      ];
+      trees.forEach(([tx,ty,ts])=> drawTree(tx, ty, ts*sc));
+    }else if(iconMode === 'yearend'){
+      const col1 = state.theme === 'black' ? '#FDE68A' : '#FBBF24';
+      const col2 = '#FFFFFF';
+      [[58,340,18,col1],[W-58,380,18,col1],[50,740,14,col2],[W-50,780,14,col2],[60,1200,16,col1],[W-60,1180,16,col1]].forEach(([sx,sy,sr,scol])=>{
+        ctx.save(); ctx.globalAlpha = 0.6; drawSparkle(sx*sc, sy*sc, sr*sc, scol); ctx.restore();
+      });
+    }else if(iconMode === 'winter'){
+      [[64,400,18],[W-64,340,16],[58,860,20],[W-58,820,18],[64,1320,18],[W-64,1280,20]].forEach(([fx,fy,fr])=>{
+        ctx.save(); ctx.globalAlpha = 0.55; drawSnowflake(fx*sc, fy*sc, fr*sc, '#BAE6FD'); ctx.restore();
+      });
+    }
+    ctx.restore();
+  }
+
+  if(state.mode === 'deco'){
+    // 상단 투명 데코 (양옆 안쪽 안전 여백 + 컬러 확실히 구분 + 시즌 아이콘 연동)
+    const barBg = state.theme === 'butter' ? '#C69836' : th.acc;
+    const pillBg = state.theme === 'butter' ? '#1F4E34' : th.acc2;
+    ctx.fillStyle = barBg;
+    rrect(160*sc, 64*sc, 760*sc, 102*sc, 51*sc);
+    ctx.fill();
+    ctx.fillStyle = pillBg;
+    rrect(182*sc, 82*sc, 196*sc, 66*sc, 33*sc);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `800 ${Math.round(28*sc)}px Pretendard,sans-serif`;
+    ctx.fillText('LIVE ON', 280*sc, 115*sc);
+    ctx.font = `800 ${Math.round(35*sc)}px Jua,Pretendard,sans-serif`;
+    ctx.fillText(brand || '오늘만 라이브 특가', 630*sc, 115*sc, 450*sc);
+    drawOuterSeason(state.icon, 200*sc);
+    return;
+  }
+
+  if(state.mode === 'half'){
+    // 위가 텅 비지 않게 상단(y=0)부터 채우고, 하단 쇼호스트 영역만 투명으로 비움 (로고 자리 18.5% 아래로 카드 배치)
+    const halfCutY = state.half === 'fade' ? 960*sc : 900*sc;
+    if(state.half === 'fade'){
+      const fg = ctx.createLinearGradient(0, 0, 0, halfCutY);
+      fg.addColorStop(0, th.bg1);
+      fg.addColorStop(0.72, th.bg2);
+      fg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, 0, W, halfCutY);
+    }else{
+      const g = ctx.createLinearGradient(0, 0, 0, halfCutY);
+      g.addColorStop(0, th.bg1);
+      g.addColorStop(1, th.bg2);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, halfCutY);
+      ctx.fillStyle = th.acc;
+      ctx.fillRect(0, halfCutY - 6*sc, W, 6*sc);
+    }
+
+    drawOuterSeason(state.icon, state.half === 'fade' ? 780*sc : halfCutY - 6*sc);
+    drawTopLogo(sc, W, th, F);
+    drawCardBox(136*sc, 355*sc, 808*sc, 475*sc, rad);
+
+    ctx.fillStyle = th.acc;
+    rrect(210*sc, 388*sc, 660*sc, 52*sc, 26*sc);
+    ctx.fill();
+    ctx.fillStyle = th.pillInk;
+    ctx.font = `800 ${Math.round(25*sc)}px ${F}`;
+    ctx.fillText(brand, W/2, 414*sc, 600*sc);
+
+    ctx.fillStyle = th.ink;
+    ctx.font = `800 ${Math.round(41*sc)}px ${F}`;
+    drawLines(titleLines, W/2, 502*sc, 54*sc, 700*sc);
+
+    ctx.fillStyle = th.acc2;
+    ctx.font = `900 ${Math.round(68*sc)}px ${F}`;
+    ctx.fillText(sale, W/2, 654*sc, 680*sc);
+
+    ctx.fillStyle = th.sub;
+    ctx.font = `700 ${Math.round(26*sc)}px ${F}`;
+    ctx.fillText(bodyLines[0] || '', W/2, 748*sc, 680*sc);
+    return;
+  }
+
+  // 겉 배경 가장자리 시즌 장식 + 상단 브랜드 로고 (14~17.5% 자리, 카드와 절대 안 겹침)
+  drawOuterSeason(state.icon);
+  drawTopLogo(sc, W, th, F);
+
+  // 풀배너 공통 큰 흰 카드 프레임 (18.5% = y=355부터 시작해 상단 로고 자리 완전 보호)
+  drawCardBox(116*sc, 355*sc, 848*sc, 1145*sc, 42);
+
+  // 카드 상단 태그 알약 + 큰 제목
+  ctx.fillStyle = th.acc;
+  rrect(260*sc, 396*sc, 560*sc, 58*sc, 29*sc);
+  ctx.fill();
+  ctx.fillStyle = th.pillInk;
+  ctx.font = `800 ${Math.round(27*sc)}px ${F}`;
+  ctx.fillText(brand, W/2, 425*sc, 500*sc);
+
+  ctx.fillStyle = th.ink;
+  ctx.font = `800 ${Math.round(52*sc)}px ${F}`;
+  drawLines(titleLines, W/2, 514*sc, 66*sc, 740*sc);
+
+  if(state.mode === 'cover'){
+    drawProductPhoto(W/2, 910*sc, 510*sc, th);
+
+    ctx.fillStyle = th.acc;
+    rrect(170*sc, 1345*sc, 740*sc, 86*sc, 43*sc);
+    ctx.fill();
+    ctx.fillStyle = th.pillInk;
+    ctx.font = `800 ${Math.round(31*sc)}px ${F}`;
+    ctx.fillText(badge, W/2, 1388*sc, 680*sc);
+  }
+  else if(state.mode === 'price'){
+    drawProductPhoto(326*sc, 825*sc, 280*sc, th);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = th.sub;
+    ctx.font = `700 ${Math.round(33*sc)}px ${F}`;
+    ctx.fillText(orig, 500*sc, 765*sc);
+    const ow = ctx.measureText(orig).width;
+    ctx.strokeStyle = th.sub; ctx.lineWidth = 3*sc;
+    ctx.beginPath(); ctx.moveTo(496*sc, 765*sc); ctx.lineTo(504*sc + ow, 765*sc); ctx.stroke();
+
+    ctx.fillStyle = th.acc2;
+    ctx.font = `900 ${Math.round(74*sc)}px ${F}`;
+    ctx.fillText(sale, 500*sc, 860*sc, 390*sc);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = th.ink;
+    ctx.font = `700 ${Math.round(30*sc)}px ${F}`;
+    drawLines(bodyLines, W/2, 1055*sc, 52*sc, 720*sc);
+
+    ctx.fillStyle = th.acc;
+    rrect(170*sc, 1345*sc, 740*sc, 86*sc, 43*sc);
+    ctx.fill();
+    ctx.fillStyle = th.pillInk;
+    ctx.font = `800 ${Math.round(31*sc)}px ${F}`;
+    ctx.fillText(badge, W/2, 1388*sc, 680*sc);
+  }
+  else if(state.mode === 'feature'){
+    ctx.fillStyle = th.acc2;
+    ctx.font = `800 ${Math.round(29*sc)}px ${F}`;
+    ctx.fillText('✔ CHECK POINT · 상품 핵심 특징', W/2, 615*sc);
+
+    const fLines = bodyLines.length ? bodyLines : ['핵심 특징 1줄을 입력하세요', '핵심 특징 2줄을 입력하세요', '핵심 특징 3줄을 입력하세요'];
+    const n = fLines.length;
+    const areaTop = 665*sc, areaH = 650*sc, gap = Math.max(18*sc, (32 - n*3)*sc);
+    const boxH = Math.min(180*sc, (areaH - gap*(n-1)) / n);
+    const totalH = boxH*n + gap*(n-1);
+    const startY = areaTop + (areaH - totalH)/2;
+    const fsz = n >= 5 ? 26 : n === 4 ? 28 : 30;
+    fLines.forEach((ln, idx)=>{
+      const fy = startY + idx * (boxH + gap);
+      ctx.fillStyle = '#F5F4F1';
+      rrect(164*sc, fy, 752*sc, boxH, 22*sc);
+      ctx.fill();
+      ctx.fillStyle = th.acc;
+      ctx.beginPath(); ctx.arc(224*sc, fy + boxH/2, Math.min(25*sc, boxH*0.26), 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `900 ${Math.round((fsz-2)*sc)}px ${F}`;
+      ctx.fillText('✓', 224*sc, fy + boxH/2 + 1*sc);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = th.ink;
+      ctx.font = `700 ${Math.round(fsz*sc)}px ${F}`;
+      ctx.fillText(ln, 274*sc, fy + boxH/2, 600*sc);
+      ctx.textAlign = 'center';
+    });
+
+    ctx.fillStyle = th.acc;
+    rrect(170*sc, 1345*sc, 740*sc, 86*sc, 43*sc);
+    ctx.fill();
+    ctx.fillStyle = th.pillInk;
+    ctx.font = `800 ${Math.round(31*sc)}px ${F}`;
+    ctx.fillText(badge, W/2, 1388*sc, 680*sc);
+  }
+  else if(state.mode === 'benefit'){
+    ctx.fillStyle = th.acc2;
+    ctx.font = `800 ${Math.round(29*sc)}px ${F}`;
+    ctx.fillText('★ 오늘 방송 단독 혜택', W/2, 615*sc);
+
+    const bLines = bodyLines.length ? bodyLines : ['알림받기 쿠폰 즉시 할인', '방송 중 구매 시 사은품 증정', '전 상품 무료배송 출발'];
+    const n = bLines.length;
+    const areaTop = 665*sc, areaH = 650*sc, gap = Math.max(18*sc, (32 - n*3)*sc);
+    const boxH = Math.min(180*sc, (areaH - gap*(n-1)) / n);
+    const totalH = boxH*n + gap*(n-1);
+    const startY = areaTop + (areaH - totalH)/2;
+    const fsz = n >= 5 ? 26 : n === 4 ? 28 : 30;
+    const numSz = Math.min(60*sc, boxH*0.58);
+    bLines.forEach((ln, idx)=>{
+      const by = startY + idx * (boxH + gap);
+      ctx.fillStyle = '#F5F4F1';
+      rrect(164*sc, by, 752*sc, boxH, 22*sc);
+      ctx.fill();
+      ctx.fillStyle = th.acc2;
+      rrect(192*sc, by + (boxH - numSz)/2, numSz, numSz, 16*sc);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `900 ${Math.round((fsz-2)*sc)}px ${F}`;
+      ctx.fillText(`0${idx+1}`, 192*sc + numSz/2, by + boxH/2);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = th.ink;
+      ctx.font = `700 ${Math.round(fsz*sc)}px ${F}`;
+      ctx.fillText(ln, 214*sc + numSz, by + boxH/2, 640*sc - numSz);
+      ctx.textAlign = 'center';
+    });
+
+    ctx.fillStyle = th.acc;
+    rrect(170*sc, 1345*sc, 740*sc, 86*sc, 43*sc);
+    ctx.fill();
+    ctx.fillStyle = th.pillInk;
+    ctx.font = `800 ${Math.round(31*sc)}px ${F}`;
+    ctx.fillText(badge, W/2, 1388*sc, 680*sc);
+  }
+  else if(state.mode === 'review'){
+    ctx.fillStyle = th.acc2;
+    ctx.font = `800 ${Math.round(29*sc)}px ${F}`;
+    ctx.fillText('★ 실제 구매 고객 후기', W/2, 615*sc);
+
+    const rLines = bodyLines.length ? bodyLines : ['실제 구매자 후기를 입력해 주세요', '두 번째 후기 줄을 입력해 주세요', '세 번째 후기 줄을 입력해 주세요'];
+    const n = rLines.length;
+    const areaTop = 665*sc, areaH = 650*sc, gap = Math.max(18*sc, (32 - n*3)*sc);
+    const boxH = Math.min(190*sc, (areaH - gap*(n-1)) / n);
+    const totalH = boxH*n + gap*(n-1);
+    const startY = areaTop + (areaH - totalH)/2;
+    const fsz = n >= 5 ? 25 : n === 4 ? 27 : 29;
+    rLines.forEach((ln, idx)=>{
+      const cy = startY + idx * (boxH + gap);
+      ctx.fillStyle = '#F5F4F1';
+      rrect(164*sc, cy, 752*sc, boxH, 22*sc);
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = th.acc2;
+      ctx.font = `800 ${Math.round((fsz-5)*sc)}px ${F}`;
+      ctx.fillText('★★★★★', 202*sc, cy + boxH*0.32);
+      ctx.fillStyle = th.ink;
+      ctx.font = `600 ${Math.round(fsz*sc)}px ${F}`;
+      ctx.fillText(ln, 202*sc, cy + boxH*0.68, 676*sc);
+      ctx.textAlign = 'center';
+    });
+
+    ctx.fillStyle = th.acc;
+    rrect(170*sc, 1345*sc, 740*sc, 86*sc, 43*sc);
+    ctx.fill();
+    ctx.fillStyle = th.pillInk;
+    ctx.font = `800 ${Math.round(31*sc)}px ${F}`;
+    ctx.fillText(badge, W/2, 1388*sc, 680*sc);
+  }
+
+}
+
+function syncUI(){
+  document.querySelectorAll('#modeTabs .tab').forEach(b=>b.classList.toggle('on', b.dataset.mode===state.mode));
+  document.querySelectorAll('[data-plat]').forEach(b=>b.classList.toggle('on', b.dataset.plat===state.plat));
+  document.querySelectorAll('#themeBtns .swatch').forEach(b=>b.classList.toggle('on', b.dataset.theme===state.theme));
+  document.querySelectorAll('#bgBtns .btn-opt').forEach(b=>b.classList.toggle('on', b.dataset.bg===state.bg));
+  document.querySelectorAll('#fontBtns .btn-opt').forEach(b=>b.classList.toggle('on', b.dataset.font===state.font));
+  document.querySelectorAll('#shapeBtns .btn-opt').forEach(b=>b.classList.toggle('on', b.dataset.shape===state.shape));
+  document.querySelectorAll('#iconBtns .btn-opt').forEach(b=>b.classList.toggle('on', b.dataset.icon===state.icon));
+  document.querySelectorAll('#logoAltBtns .btn-opt').forEach(b=>b.classList.toggle('on', b.dataset.alt===state.logoAlt));
+  document.querySelectorAll('#halfBtns .btn-opt').forEach(b=>b.classList.toggle('on', b.dataset.half===state.half));
+  const nb = document.getElementById('nukkiBtn');
+  nb.classList.toggle('on', state.nukki);
+  nb.textContent = state.nukki ? '✨ 로고/흰 배경 투명(누끼) ON' : '✨ 로고/흰 배경 투명(누끼) OFF';
+  const platNames = {coupang:'쿠팡라이브 전용', naver:'네이버 전용', kakao:'카카오 전용'};
+  document.getElementById('specTag').textContent = platNames[state.plat] || '쿠팡라이브 전용';
+  document.getElementById('bgWrap').style.display = (state.mode === 'half' || state.mode === 'deco') ? 'none' : 'block';
+  document.getElementById('halfWrap').style.display = state.mode === 'half' ? 'block' : 'none';
+  document.getElementById('guides').classList.toggle('on', state.guides);
+  document.getElementById('guideBtn').setAttribute('aria-pressed', state.guides);
+  document.getElementById('guideBtn').textContent = state.guides ? '안전영역 가이드 ON' : '안전영역 가이드 OFF';
+  const ts = document.getElementById('ticketStatus');
+  if(state.tickets > 0){
+    ts.style.color = 'var(--ok)';
+    ts.textContent = `✅ 남은 저장 티켓: ${state.tickets}장 (저장할 때마다 1장 차감)`;
+  }else{
+    ts.style.color = 'var(--warn)';
+    ts.textContent = '🔒 미리보기 전용 — 저장하려면 티켓 코드를 넣어 주세요';
+  }
+  const dl = document.getElementById('dlBtn');
+  dl.disabled = state.tickets <= 0;
+  dl.textContent = state.tickets > 0 ? `PNG 저장 (1장 차감 · 잔여 ${state.tickets}장)` : '미리보기 전용 · 저장 잠김';
+  document.getElementById('prevBadge').hidden = state.tickets > 0;
+  checkAudit();
+  render();
+}
+
+document.getElementById('modeTabs').onclick = e=>{
+  const b = e.target.closest('[data-mode]'); if(!b) return;
+  state.mode = b.dataset.mode;
+  if(state.mode === 'half' || state.mode === 'deco'){
+    state.bg = 'clear';
+  }else if(state.bg === 'clear'){
+    state.bg = 'grad';
+  }
+  saveLocal(); syncUI();
+};
+document.querySelectorAll('[data-plat]').forEach(b=>b.onclick=()=>{
+  state.plat = b.dataset.plat; saveLocal(); syncUI();
+});
+document.getElementById('themeBtns').onclick = e=>{
+  const b = e.target.closest('[data-theme]'); if(!b) return;
+  state.theme = b.dataset.theme; saveLocal(); syncUI();
+};
+document.getElementById('bgBtns').onclick = e=>{
+  const b = e.target.closest('[data-bg]'); if(!b) return;
+  state.bg = b.dataset.bg;
+  if(state.bg === 'clear' && state.mode !== 'half' && state.mode !== 'deco'){
+    state.mode = 'half';
+  }else if(state.bg !== 'clear' && (state.mode === 'half' || state.mode === 'deco')){
+    state.mode = 'cover';
+  }
+  saveLocal(); syncUI();
+};
+document.getElementById('fontBtns').onclick = e=>{
+  const b = e.target.closest('[data-font]'); if(!b) return;
+  state.font = b.dataset.font; saveLocal(); syncUI();
+};
+document.getElementById('shapeBtns').onclick = e=>{
+  const b = e.target.closest('[data-shape]'); if(!b) return;
+  state.shape = b.dataset.shape; saveLocal(); syncUI();
+};
+document.getElementById('iconBtns').onclick = e=>{
+  const b = e.target.closest('[data-icon]'); if(!b) return;
+  state.icon = b.dataset.icon; saveLocal(); syncUI();
+};
+document.getElementById('logoAltBtns').onclick = e=>{
+  const b = e.target.closest('[data-alt]'); if(!b) return;
+  state.logoAlt = b.dataset.alt; syncUI();
+};
+document.getElementById('halfBtns').onclick = e=>{
+  const b = e.target.closest('[data-half]'); if(!b) return;
+  state.half = b.dataset.half; saveLocal(); syncUI();
+};
+document.getElementById('nukkiBtn').onclick = ()=>{
+  state.nukki = !state.nukki;
+  if(state.nukki && state.userImg && !state.nukkiImg){
+    state.nukkiImg = makeNukki(state.userImg);
+  }
+  if(state.nukki && state.logoImg && !state.logoNukki){
+    state.logoNukki = makeNukki(state.logoImg);
+  }
+  syncUI();
+};
+document.getElementById('guideBtn').onclick = ()=>{ state.guides = !state.guides; syncUI(); };
+
+['inBrand','inTitle','inOrig','inSale','inBody','inBadge'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', ()=>{ checkAudit(); render(); });
+});
+
+document.getElementById('logoIn').onchange = e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ev=>{
+    const im = new Image();
+    im.onload = ()=>{
+      state.logoImg = im;
+      state.logoNukki = makeNukki(im);
+      document.getElementById('logoLabel').textContent = '로고: ' + f.name;
+      render();
+    };
+    im.src = ev.target.result;
+  };
+  r.readAsDataURL(f);
+};
+document.getElementById('logoClear').onclick = ()=>{
+  state.logoImg = null;
+  state.logoNukki = null;
+  document.getElementById('logoIn').value = '';
+  document.getElementById('logoLabel').textContent = 'LOGO (미등록 시 아래 대체 문구 사용)';
+  render();
+};
+
+document.getElementById('photoIn').onchange = e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ev=>{
+    const im = new Image();
+    im.onload = ()=>{
+      state.userImg = im;
+      state.nukkiImg = makeNukki(im);
+      document.getElementById('fileLabel').textContent = f.name;
+      render();
+    };
+    im.src = ev.target.result;
+  };
+  r.readAsDataURL(f);
+};
+document.getElementById('photoClear').onclick = ()=>{
+  state.userImg = null;
+  state.nukkiImg = null;
+  state.nukki = false;
+  document.getElementById('photoIn').value = '';
+  document.getElementById('fileLabel').textContent = '기본 샘플 적용 중 (내 사진·로고 올리기)';
+  syncUI();
+};
+
+document.getElementById('ticketBtn').onclick = ()=>{
+  const code = document.getElementById('ticketIn').value.trim().toUpperCase();
+  const ts0 = document.getElementById('ticketStatus');
+  if(!CODES[code]){
+    ts0.style.color = 'var(--warn)';
+    ts0.textContent = '⚠️ 유효하지 않은 코드입니다';
+    return;
+  }
+  if(state.used.includes(code)){
+    ts0.style.color = 'var(--warn)';
+    ts0.textContent = '⚠️ 이미 사용한 코드입니다 (코드당 1회)';
+    return;
+  }
+  state.used.push(code);
+  state.tickets += CODES[code];
+  document.getElementById('ticketIn').value = '';
+  saveLocal(); syncUI();
+};
+
+document.getElementById('dlBtn').onclick = ()=>{
+  if(state.tickets <= 0){
+    const ts = document.getElementById('ticketStatus');
+    ts.style.color = 'var(--warn)';
+    ts.textContent = '🔒 저장 불가 — 미리보기만 됩니다. 티켓 코드를 넣어 주세요';
+    return;
+  }
+  const fileName = `60focus_${state.plat}_${state.mode}.png`;
+  let spent = false;
+  const finish = ()=>{
+    if(spent) return;
+    spent = true;
+    state.tickets -= 1;
+    saveLocal();
+    syncUI();
+  };
+  const trigger = (href, isBlob)=>{
+    const a = document.createElement('a');
+    a.href = href;
+    a.download = fileName;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if(isBlob) setTimeout(()=>{ try{ URL.revokeObjectURL(href); }catch(e){} }, 4000);
+    finish();
+  };
+  try{
+    if(cvs.toBlob){
+      cvs.toBlob(blob=>{
+        if(blob){
+          trigger(URL.createObjectURL(blob), true);
+        }else{
+          trigger(cvs.toDataURL('image/png'), false);
+        }
+      }, 'image/png');
+    }else{
+      trigger(cvs.toDataURL('image/png'), false);
+    }
+  }catch(err){
+    // 캔버스가 오염됐거나(외부 이미지) 변환이 막힌 경우 안내
+    const ts = document.getElementById('ticketStatus');
+    ts.style.color = 'var(--warn)';
+    ts.textContent = '⚠️ 저장 실패 — 페이지를 새로고침 후 다시 시도해 주세요';
+  }
+};
+
+loadLocal();
+syncUI();
+
+// 웹폰트( Pretendard · Hahmlet · Jua )가 늦게 도착하면 캔버스를 다시 그린다.
+// 일반 브라우저에서 첫 렌더가 대체 글꼴로 굳어 PNG가 달라지는 걸 막기 위함.
+if(document.fonts && document.fonts.load){
+  const wanted = ['600 40px Pretendard','700 40px Pretendard','800 40px Pretendard','900 40px Pretendard','700 40px Hahmlet','800 40px Hahmlet','900 40px Hahmlet','800 40px Jua'];
+  Promise.all(wanted.map(f=>document.fonts.load(f).catch(()=>null)))
+    .then(()=>{ try{ if(document.fonts.status !== 'loading') render(); }catch(e){} });
+  if(document.fonts.addEventListener){
+    let t = null;
+    document.fonts.addEventListener('loadingdone', ()=>{
+      clearTimeout(t);
+      t = setTimeout(()=>{ try{ render(); }catch(e){} }, 60);
+    });
+  }
+}
+</script>
+</body>
+</html>
