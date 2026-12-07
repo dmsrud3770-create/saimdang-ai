@@ -246,7 +246,10 @@ textarea{resize:vertical;min-height:68px;line-height:1.45}
           <button class="up-clear" id="photoClear" type="button">초기화</button>
         </div>
       </div>
-      <button class="btn-opt" id="nukkiBtn" type="button">✨ 로고·사진 흰 배경 투명(누끼) OFF</button>
+      <div class="row2">
+        <button class="btn-opt on" id="logoNukkiBtn" type="button">✨ 로고 흰 배경 누끼 ON</button>
+        <button class="btn-opt" id="nukkiBtn" type="button">✨ 제품 사진 누끼 OFF</button>
+      </div>
     </div>
 
     <div class="card">
@@ -296,7 +299,7 @@ const BANNED = [
   {w:'최저가', tip:'기준 시점·출처 명시 필수 ("방송 특가" 권장)'}
 ];
 
-let state = {mode:'cover', plat:'coupang', theme:'creamgreen', bg:'grad', font:'Pretendard', shape:'round', icon:'none', half:'card', logoAlt:'LOGO', nukki:false, guides:true, userImg:null, nukkiImg:null, logoImg:null, logoNukki:null, tickets:0, used:[]};
+let state = {mode:'cover', plat:'coupang', theme:'creamgreen', bg:'grad', font:'Pretendard', shape:'round', icon:'none', half:'card', logoAlt:'LOGO', logoNukkiOn:true, nukki:false, guides:true, userImg:null, nukkiImg:null, logoImg:null, logoNukki:null, tickets:0, used:[]};
 const CODES = {'60F-TEST1':1, '60F-TEST5':5, '60F-TEST10':10, '60F-TEST15':15, '60F-5Q7K2':5, '60F-SJ1207':5};
 const cvs = document.getElementById('preview');
 const ctx = cvs.getContext('2d');
@@ -328,6 +331,28 @@ function loadLocal(){
     state.tickets = parseInt(localStorage.getItem('sb_pro_tickets') || '0', 10) || 0;
     state.used = JSON.parse(localStorage.getItem('sb_pro_used') || '[]');
   }catch(e){}
+}
+
+function makeLogoNukki(img){
+  const oc = document.createElement('canvas');
+  oc.width = img.width; oc.height = img.height;
+  const octx = oc.getContext('2d');
+  octx.drawImage(img, 0, 0);
+  const id = octx.getImageData(0, 0, oc.width, oc.height);
+  const d = id.data;
+  for(let i=0; i<d.length; i+=4){
+    const r=d[i], g=d[i+1], b=d[i+2];
+    const minc = Math.min(r,g,b), maxc = Math.max(r,g,b);
+    if((maxc - minc) < 32){
+      if(minc > 212){
+        d[i+3] = 0;
+      }else if(minc > 186){
+        d[i+3] = Math.round(((212 - minc) / 26) * d[i+3]);
+      }
+    }
+  }
+  octx.putImageData(id, 0, 0);
+  return oc;
 }
 
 function makeNukki(img){
@@ -415,11 +440,11 @@ function drawProductPhoto(cx, cy, s, th){
 }
 
 function drawTopLogo(sc, W, th, F){
-  const src = state.nukki ? state.logoNukki : state.logoImg;
+  const src = state.logoNukkiOn ? (state.logoNukki || state.logoImg) : state.logoImg;
   const cx = state.plat === 'naver' ? (W * 0.54) : (W * 0.5);
-  const cy = 295*sc;
+  const cy = 278*sc;
   if(src){
-    const maxW = 340*sc, maxH = 74*sc;
+    const maxW = 480*sc, maxH = 120*sc;
     const r = Math.min(maxW / src.width, maxH / src.height);
     const dw = src.width * r, dh = src.height * r;
     ctx.save();
@@ -857,9 +882,12 @@ function syncUI(){
   document.querySelectorAll('#iconBtns .btn-opt').forEach(b=>b.classList.toggle('on', b.dataset.icon===state.icon));
   document.querySelectorAll('#logoAltBtns .btn-opt').forEach(b=>b.classList.toggle('on', b.dataset.alt===state.logoAlt));
   document.querySelectorAll('#halfBtns .btn-opt').forEach(b=>b.classList.toggle('on', b.dataset.half===state.half));
+  const lnb = document.getElementById('logoNukkiBtn');
+  lnb.classList.toggle('on', state.logoNukkiOn);
+  lnb.textContent = state.logoNukkiOn ? '✨ 로고 흰 배경 누끼 ON' : '✨ 로고 흰 배경 누끼 OFF';
   const nb = document.getElementById('nukkiBtn');
   nb.classList.toggle('on', state.nukki);
-  nb.textContent = state.nukki ? '✨ 로고/흰 배경 투명(누끼) ON' : '✨ 로고/흰 배경 투명(누끼) OFF';
+  nb.textContent = state.nukki ? '✨ 제품 사진 누끼 ON' : '✨ 제품 사진 누끼 OFF';
   const platNames = {coupang:'쿠팡라이브 전용', naver:'네이버 전용', kakao:'카카오 전용'};
   document.getElementById('specTag').textContent = platNames[state.plat] || '쿠팡라이브 전용';
   document.getElementById('bgWrap').style.display = (state.mode === 'half' || state.mode === 'deco') ? 'none' : 'block';
@@ -930,13 +958,17 @@ document.getElementById('halfBtns').onclick = e=>{
   const b = e.target.closest('[data-half]'); if(!b) return;
   state.half = b.dataset.half; saveLocal(); syncUI();
 };
+document.getElementById('logoNukkiBtn').onclick = ()=>{
+  state.logoNukkiOn = !state.logoNukkiOn;
+  if(state.logoNukkiOn && state.logoImg && !state.logoNukki){
+    state.logoNukki = makeLogoNukki(state.logoImg);
+  }
+  syncUI();
+};
 document.getElementById('nukkiBtn').onclick = ()=>{
   state.nukki = !state.nukki;
   if(state.nukki && state.userImg && !state.nukkiImg){
     state.nukkiImg = makeNukki(state.userImg);
-  }
-  if(state.nukki && state.logoImg && !state.logoNukki){
-    state.logoNukki = makeNukki(state.logoImg);
   }
   syncUI();
 };
@@ -953,7 +985,7 @@ document.getElementById('logoIn').onchange = e=>{
     const im = new Image();
     im.onload = ()=>{
       state.logoImg = im;
-      state.logoNukki = makeNukki(im);
+      state.logoNukki = makeLogoNukki(im);
       document.getElementById('logoLabel').textContent = '로고: ' + f.name;
       render();
     };
