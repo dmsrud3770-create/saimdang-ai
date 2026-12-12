@@ -237,6 +237,14 @@
   .ladder div:first-child{border-left:0;padding-left:0}
   .ladder b{display:block;font-family:var(--latin);font-size:14px;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px}
 
+  /* docs & payment */
+  .pay-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .pay-box > div{background:var(--ivory);border:1px solid var(--line);border-top:2px solid var(--gold);padding:18px 20px}
+  .pay-kicker{display:block;font-family:var(--latin);font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+  .pay-box h3{font-size:15.5px;font-weight:700;letter-spacing:-.02em;margin:7px 0 7px;color:var(--ink)}
+  .pay-box p{font-size:14.5px;line-height:1.75;color:var(--ink-2);margin:0}
+  .pay-box p b{font-weight:700;color:var(--ink)}
+
   .promos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
   .promo{display:flex;flex-direction:column;padding:22px 22px 20px;background:var(--ink);color:#fff}
   .promo-kicker{display:block;font-family:var(--latin);font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--gold-lt);text-transform:uppercase}
@@ -499,6 +507,8 @@
     .plans{grid-template-columns:1fr;gap:10px}
     .plan{padding:18px 16px 16px}
     .plan ul{margin:10px 0 12px}
+    .pay-box{grid-template-columns:1fr;gap:8px}
+    .pay-box > div{padding:16px 16px}
     .ladder{grid-template-columns:1fr}
     .ladder div{border-left:0;padding:9px 0;border-top:1px solid var(--line)}
     .ladder div:first-child{border-top:0}
@@ -1219,6 +1229,20 @@
         <div><b>42.9만 원</b>프리미엄 · 3캠(정면·측면·하이캠) 감독 &amp; 쇼호스트 패키지</div>
         <div><b>59만 원</b>디럭스 + 비출연 숏폼 1편 결합 (정가 68.9만)</div>
       </div>
+
+      <div class="pay-box">
+        <div>
+          <span class="pay-kicker">Documents</span>
+          <h3>서류 발급</h3>
+          <p><b>견적서 · 계약서 · 전자세금계산서 · 청구서</b> 발행 가능<br>계약서는 <b>정기운영 계약서 · 숏폼 출연 계약서</b>까지 포함합니다.</p>
+        </div>
+        <div>
+          <span class="pay-kicker">Payment</span>
+          <h3>결제 방식</h3>
+          <p><b>법인카드 · 개인카드</b> 모두 결제 가능<br><b>매월 정기(반복) 결제</b>로 운영할 수 있습니다.</p>
+        </div>
+      </div>
+
       <p class="footnote">숏폼 컷편집은 원본 영상 전달 기준이며, 3편 이상 제작 시 편당 할인이 적용됩니다. 출장·조리 실비, 방송 시간 연장, 상품 수(SKU) 추가, 추가 편집은 별도입니다.</p>
     </div>
   </section>
@@ -1539,7 +1563,8 @@
         <details><summary>라이브 경험이 없어도 진행할 수 있나요?</summary><p>됩니다. 상품 자료와 판매 링크만 주시면 구매 포인트 정리부터 시작하고, 방송 전에 계획을 공유한 뒤 진행합니다.</p></details>
         <details><summary>상품 샘플은 언제 보내야 하나요?</summary><p>시연이 필요한 상품은 방송일 5~7일 전까지 스튜디오로 보내주세요. 조리·사용 시연이 없는 상품은 상세페이지 이미지와 영상 자료로도 준비할 수 있습니다.</p></details>
         <details><summary>어떤 채널까지 진행할 수 있나요?</summary><p>쿠팡라이브, 네이버 쇼핑라이브, 카카오쇼핑라이브를 중심으로 진행합니다. 채널별 화면 규격과 배너 안전 영역에 맞춰 준비합니다.</p></details>
-        <details><summary>세금계산서 발행이 되나요?</summary><p>가능합니다. 견적서·계약서는 표준 양식으로 준비되어 있고, 정부 지원사업·공공 사업 서류도 함께 대응합니다.</p></details>
+        <details><summary>세금계산서 발행이 되나요?</summary><p>가능합니다. <b>견적서 · 계약서(정기운영 계약서 · 숏폼 출연 계약서 포함) · 전자세금계산서 · 청구서</b> 발행이 됩니다. 정부 지원사업·공공 사업 서류도 함께 대응합니다.</p></details>
+        <details><summary>법인카드나 매월 정기 결제도 되나요?</summary><p>됩니다. <b>법인카드 · 개인카드 모두 결제 가능</b>하고, 정기 운영은 <b>매월 반복 결제</b>로 진행할 수 있습니다. 견적서·계약서를 먼저 드린 뒤 결제 일정을 맞춥니다.</p></details>
       </div>
     </div>
   </section>
