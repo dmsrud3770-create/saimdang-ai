@@ -331,6 +331,68 @@
   .foot-meta{text-align:right;font-size:10.5px;color:rgba(255,255,255,.5);line-height:1.7}
   .foot-meta a:hover{color:var(--gold-lt)}
 
+
+  /* live → shorts package */
+  .pkg-flow{display:grid;grid-template-columns:1.3fr 30px repeat(4,1fr);gap:12px;align-items:start}
+  h2 .h2-sub{display:block;font-family:var(--sans);font-size:.52em;font-weight:600;letter-spacing:-.02em;color:var(--gold);margin-top:8px}
+  .pkg-card{margin:0}
+  .pkg-card a{display:block}
+  .pkg-frame-wrap{position:relative}
+  .pkg-frame{position:relative;display:block;width:100%;padding:0;margin:0;border:1px solid var(--line);background:#EDEAE2;aspect-ratio:9/16;overflow:hidden;cursor:pointer;appearance:none;font:inherit}
+  .pkg-card a:hover .pkg-frame,.pkg-frame:hover{border-color:var(--line-2)}
+  .pkg-frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .pkg-card a:hover .pkg-frame img,.pkg-frame:hover img{transform:scale(1.025)}
+  .pkg-badge{position:absolute;left:7px;top:7px;font-family:var(--latin);font-size:8px;font-weight:600;letter-spacing:.12em;color:#fff;background:rgba(10,26,47,.9);padding:3px 6px}
+  .pkg-play{position:absolute;right:7px;bottom:7px;width:24px;height:24px;border-radius:50%;background:rgba(10,26,47,.88);color:#fff;display:flex;align-items:center;justify-content:center;font-size:8px}
+  .pkg-body{padding:9px 1px 0}
+  .pkg-meta{font-family:var(--latin);font-size:8.5px;font-weight:600;letter-spacing:.08em;color:var(--gold);margin:0 0 4px;text-transform:uppercase}
+  .pkg-body h3{font-size:12.5px;font-weight:600;line-height:1.45;letter-spacing:-.02em;margin:0}
+  .pkg-body p{font-size:10.5px;color:var(--muted);margin:3px 0 0;line-height:1.5}
+  .pkg-open{appearance:none;border:0;background:none;padding:7px 0 0;margin:0;font-family:var(--sans);font-size:10px;font-weight:600;color:var(--gold);cursor:pointer;letter-spacing:-.01em}
+  .pkg-open:hover{color:var(--ink)}
+  .pkg-file{display:inline-block;margin-top:4px;font-size:9.5px;color:var(--muted-2);letter-spacing:-.01em}
+  .pkg-file:hover{color:var(--muted)}
+  .pkg-card a.pkg-live{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:6px 11px;border:1px solid var(--gold);color:var(--gold);font-size:10px;font-weight:600;letter-spacing:-.01em;background:#fff;transition:background .25s,color .25s}
+  .pkg-live:hover{background:var(--gold);color:#fff}
+  .pkg-live span{font-size:10px}
+  .pkg-arrow{align-self:center;text-align:center;font-family:var(--latin);font-size:18px;color:var(--gold);opacity:.62;padding-top:60px}
+  .pkg-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:1px solid var(--ink)}
+  .pkg-steps div{padding:15px 22px 0 0;border-right:1px solid var(--line)}
+  .pkg-steps div:last-child{border-right:0;padding-right:0}
+  .pkg-steps b{display:block;font-family:var(--latin);font-size:8.5px;font-weight:600;letter-spacing:.16em;color:var(--gold);margin-bottom:7px}
+  .pkg-steps strong{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;letter-spacing:-.01em}
+  .pkg-steps p{font-size:11px;color:var(--muted);line-height:1.6;margin:0;padding-right:10px}
+  .edit-only{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:26px;padding:20px 22px;background:var(--ivory);border-left:2px solid var(--gold)}
+  .edit-copy .tier{display:block}
+  .edit-copy h3{font-size:14px;font-weight:600;letter-spacing:-.02em;margin:6px 0 5px}
+  .edit-copy p{font-size:11.5px;color:var(--muted);line-height:1.65;margin:0;max-width:560px}
+  .edit-only .btn{flex:none;padding:13px 20px;font-size:12.5px}
+
+  /* video modal */
+  .vmodal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,12,22,.9)}
+  .vmodal[hidden]{display:none}
+  .vmodal-inner{width:min(400px,100%)}
+  .vmodal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 9px;color:#fff}
+  .vmodal-bar strong{font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+  .vmodal-close{appearance:none;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-family:var(--sans);font-size:11px;padding:5px 10px;border-radius:2px;cursor:pointer}
+  .vmodal-close:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+  .vmodal video{width:100%;max-height:78vh;display:block;background:#000;border-radius:2px}
+
+  /* brand wall */
+  .wall-stats{display:flex;flex-wrap:wrap;gap:38px;align-items:baseline;margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .wall-stats div{display:flex;align-items:baseline;gap:8px}
+  .wall-stats b{font-family:var(--latin);font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .wall-stats span{font-size:11px;color:var(--muted);line-height:1.4}
+  .wall-hold{position:relative;overflow:hidden;max-height:407px;transition:max-height .35s ease}
+  .wall-hold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:92px;background:linear-gradient(180deg,rgba(248,247,243,0),var(--ivory) 88%);pointer-events:none;transition:opacity .3s}
+  .wall-hold.open{max-height:none}
+  .wall-hold.open::after{opacity:0}
+  .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}
+  .wall figure{margin:0;height:62px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);padding:8px 11px}
+  .wall figure.tile-dark{background:var(--ink);border-color:var(--ink)}
+  .wall img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+  .wall-more{display:block;margin:18px auto 0;appearance:none;background:#fff;border:1px solid var(--line-2);color:var(--ink-2);font-family:var(--sans);font-size:11.5px;font-weight:600;padding:9px 20px;border-radius:2px;cursor:pointer}
+  .wall-more:hover{border-color:var(--ink);color:var(--ink)}
   @media (max-width:1020px){
     .nav{display:none}
     .hero-inner{grid-template-columns:1fr;gap:30px}
@@ -457,7 +519,25 @@
     .contact p{font-size:12px}
     .foot-inner{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 0 20px}
     .foot-meta{text-align:left}
+    .pkg-flow{grid-template-columns:1fr 1fr;gap:10px}
+    .pkg-flow > .pkg-card:first-of-type{grid-column:1 / -1}
+    .pkg-flow > .pkg-card:first-of-type .pkg-frame{aspect-ratio:4/5}
+    .pkg-arrow{display:none}
+    .pkg-body h3{font-size:11.5px}
+    .pkg-body p{font-size:10px}
+    .pkg-steps{grid-template-columns:1fr 1fr;gap:0}
+    .pkg-steps div{padding:12px 14px 12px 0}
+    .pkg-steps div:nth-child(2){border-right:0}
+    .pkg-steps div:nth-child(n+3){border-top:1px solid var(--line);padding-top:12px}
+    .edit-only{padding:16px;gap:14px}
+    .edit-only .btn{width:100%}
+    .wall-stats{gap:24px}
+    .wall-stats b{font-size:24px}
+    .wall{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:5px}
+    .wall figure{height:50px;padding:6px 7px}
+
   }
+
 </style>
 </head>
 <body>
@@ -472,9 +552,11 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#recent">최근 방송</a>
+      <a href="#shorts">숏폼 패키지</a>
       <a href="#director">대표 디렉터</a>
       <a href="#studio">스튜디오</a>
       <a href="#cases">방송 사례</a>
+      <a href="#brands">협업 브랜드</a>
       <a href="#plans">서비스·가격</a>
     </nav>
     <a class="head-cta" href="https://pf.kakao.com/_RIinX" target="_blank" rel="noopener noreferrer">카카오톡 상담 <i aria-hidden="true">↗</i></a>
@@ -592,6 +674,118 @@
     </div>
   </section>
 
+
+  <!-- 02 LIVE TO SHORTS -->
+  <section class="sec white" id="shorts" aria-labelledby="shorts-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label"><i>02</i> Live &rarr; Shorts</p>
+          <h2 id="shorts-title">라이브 한 번으로 끝나는 게 아닙니다<span class="h2-sub">숏폼까지 한 번에</span></h2>
+        </div>
+        <p class="sec-note">방송이 끝나면 그 안에서 다시 쓸 장면을 골라 9:16 숏폼으로 만듭니다. 아래는 덕화명란 11월 11일 네이버 쇼핑라이브 한 편에서 나온 결과물입니다.</p>
+      </div>
+
+      <div class="pkg-flow">
+        <article class="pkg-card">
+          <a href="https://view.shoppinglive.naver.com/replays/2086333" target="_blank" rel="noopener noreferrer" aria-label="덕화명란 11월 11일 라이브 다시보기, 새 창">
+            <div class="pkg-frame">
+              <img src="assets/deokhwa/live-1111.jpg" alt="덕화명란 라이브 방송 화면 — 대용량 명란을 테이블에 차려 놓고 진행하는 진행자" width="540" height="960" loading="lazy" decoding="async">
+              <span class="pkg-badge">방송 1회</span>
+              <span class="pkg-play" aria-hidden="true">&#9654;</span>
+            </div>
+            <div class="pkg-body">
+              <p class="pkg-meta">Naver Shopping Live &middot; 2026.11.11</p>
+              <h3>덕화명란 &middot; 대용량 명란 특집 라이브</h3>
+              <p>다시보기 69분 &middot; 817시청</p>
+            </div>
+          </a>
+          <a class="pkg-live" href="https://view.shoppinglive.naver.com/replays/2086333" target="_blank" rel="noopener noreferrer">라이브 영상 보기 <span aria-hidden="true">&#8599;</span></a>
+        </article>
+
+        <div class="pkg-arrow" aria-hidden="true">&rarr;</div>
+        <article class="pkg-card">
+          <div class="pkg-frame-wrap">
+            <button class="pkg-frame" type="button" data-video="assets/shorts/short-01.mp4" data-poster="assets/deokhwa/short-01.jpg" data-title="두부 명란탕" aria-label="두부 명란탕 숏폼 영상 재생">
+              <img src="assets/deokhwa/short-01.jpg" alt="두부 명란탕 숏폼 표지" width="540" height="960" loading="lazy" decoding="async">
+              <span class="pkg-play" aria-hidden="true">&#9654;</span>
+            </button>
+          </div>
+          <div class="pkg-body">
+            <p class="pkg-meta">숏폼 01 &middot; 0:14</p>
+            <h3>두부 명란탕</h3>
+            <p>두부랑 명란만 넣어도</p>
+            <button class="pkg-open" type="button" data-video="assets/shorts/short-01.mp4" data-poster="assets/deokhwa/short-01.jpg" data-title="두부 명란탕">숏폼 바로 보기 &#9654;</button>
+          </div>
+          <a class="pkg-file" href="https://drive.google.com/file/d/1rGsSiR47LOrRcPsiWduJTilklSTVtdt2/view" target="_blank" rel="noopener noreferrer">표지 원본 &nearr;</a>
+        </article>
+        <article class="pkg-card">
+          <div class="pkg-frame-wrap">
+            <button class="pkg-frame" type="button" data-video="assets/shorts/short-02.mp4" data-poster="assets/deokhwa/short-02.jpg" data-title="온명란 손질법" aria-label="온명란 손질법 숏폼 영상 재생">
+              <img src="assets/deokhwa/short-02.jpg" alt="온명란 손질법 숏폼 표지" width="540" height="960" loading="lazy" decoding="async">
+              <span class="pkg-play" aria-hidden="true">&#9654;</span>
+            </button>
+          </div>
+          <div class="pkg-body">
+            <p class="pkg-meta">숏폼 02 &middot; 0:16</p>
+            <h3>온명란 손질법</h3>
+            <p>명란 알을 살살 긁어서</p>
+            <button class="pkg-open" type="button" data-video="assets/shorts/short-02.mp4" data-poster="assets/deokhwa/short-02.jpg" data-title="온명란 손질법">숏폼 바로 보기 &#9654;</button>
+          </div>
+          <a class="pkg-file" href="https://drive.google.com/file/d/1g6FZpI-upzn_JpwUs2HfXVo2IcF-THPK/view" target="_blank" rel="noopener noreferrer">표지 원본 &nearr;</a>
+        </article>
+        <article class="pkg-card">
+          <div class="pkg-frame-wrap">
+            <button class="pkg-frame" type="button" data-video="assets/shorts/short-03.mp4" data-poster="assets/deokhwa/short-03.jpg" data-title="버터 명란구이" aria-label="버터 명란구이 숏폼 영상 재생">
+              <img src="assets/deokhwa/short-03.jpg" alt="버터 명란구이 숏폼 표지" width="540" height="960" loading="lazy" decoding="async">
+              <span class="pkg-play" aria-hidden="true">&#9654;</span>
+            </button>
+          </div>
+          <div class="pkg-body">
+            <p class="pkg-meta">숏폼 03 &middot; 0:15</p>
+            <h3>버터 명란구이</h3>
+            <p>에어프라이어로 간단히</p>
+            <button class="pkg-open" type="button" data-video="assets/shorts/short-03.mp4" data-poster="assets/deokhwa/short-03.jpg" data-title="버터 명란구이">숏폼 바로 보기 &#9654;</button>
+          </div>
+          <a class="pkg-file" href="https://drive.google.com/file/d/1Cs8t6561Ktg3vO3XDmBagEwnVVzYaCcc/view" target="_blank" rel="noopener noreferrer">표지 원본 &nearr;</a>
+        </article>
+        <article class="pkg-card">
+          <div class="pkg-frame-wrap">
+            <button class="pkg-frame" type="button" data-video="assets/shorts/short-04.mp4" data-poster="assets/deokhwa/short-04.jpg" data-title="한입 명란초밥" aria-label="한입 명란초밥 숏폼 영상 재생">
+              <img src="assets/deokhwa/short-04.jpg" alt="한입 명란초밥 숏폼 표지" width="540" height="960" loading="lazy" decoding="async">
+              <span class="pkg-play" aria-hidden="true">&#9654;</span>
+            </button>
+          </div>
+          <div class="pkg-body">
+            <p class="pkg-meta">숏폼 04 &middot; 0:11</p>
+            <h3>한입 명란초밥</h3>
+            <p>큼직하게 썰어 올려요</p>
+            <button class="pkg-open" type="button" data-video="assets/shorts/short-04.mp4" data-poster="assets/deokhwa/short-04.jpg" data-title="한입 명란초밥">숏폼 바로 보기 &#9654;</button>
+          </div>
+          <a class="pkg-file" href="https://drive.google.com/file/d/11pBXypmaHxkNu3n1mDX9vv1RxTY7pTuo/view" target="_blank" rel="noopener noreferrer">표지 원본 &nearr;</a>
+        </article>
+      </div>
+
+      <div class="pkg-steps">
+        <div><b>STEP 01</b><strong>방송 원본 확인</strong><p>녹화본에서 다시 쓸 장면과 대사를 먼저 표시합니다.</p></div>
+        <div><b>STEP 02</b><strong>장면 컷 추출</strong><p>요리·시연·반응 장면을 10~16초 길이로 끊습니다.</p></div>
+        <div><b>STEP 03</b><strong>자막 · 표지 · 9:16</strong><p>세로 규격에 맞춰 자막과 표지를 붙입니다.</p></div>
+        <div><b>STEP 04</b><strong>파일 전달</strong><p>업로드용 mp4와 표지 이미지를 함께 드립니다.</p></div>
+      </div>
+
+      <div class="edit-only">
+        <div class="edit-copy">
+          <span class="tier">Shorts Edit Only</span>
+          <h3>컷편집만 원하시면?</h3>
+          <p>촬영·라이브 없이 원본 영상만 보내주셔도 됩니다. 컷편집과 자막, 세로 규격 변환만 진행합니다.</p>
+        </div>
+        <a class="btn btn-dark" href="https://kmong.com/gig/896725" target="_blank" rel="noopener noreferrer">60FOCUS EDIT <i aria-hidden="true">&#8599;</i></a>
+      </div>
+
+      <p class="footnote">숏폼은 방송 1회 기준 3편부터 제작하며(컷편집 3편 22만 원), 이 방송에서는 4편이 나왔습니다. 카드를 누르면 실제 숏폼 영상이 재생되고, 표지를 누르면 원본 표지 파일로 연결됩니다.</p>
+    </div>
+  </section>
+
   <!-- 02 DIRECTOR -->
   <section class="sec white" id="director" aria-labelledby="director-title">
     <div class="wrap dir-grid">
@@ -603,7 +797,7 @@
         </figcaption>
       </figure>
       <div>
-        <p class="sec-label"><i>02</i> Director</p>
+        <p class="sec-label"><i>03</i> Director</p>
         <h2 id="director-title">방송을 설계하고, 끝까지 책임지는 사람.</h2>
         <p class="dir-lead">쇼호스트 한 명의 진행이 아니라, 상품을 이해한 디렉터가 기획·대본·VMD·진행을 직접 총괄합니다. 그 뒤에 촬영과 송출을 전담하는 프로덕션 팀이 붙습니다.</p>
         <ul class="dir-list">
@@ -628,7 +822,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>03</i> Studio</p>
+          <p class="sec-label"><i>04</i> Studio</p>
           <h2 id="studio-title">라이브 A스튜디오 · 숏폼 B스튜디오 · 크로마키</h2>
         </div>
         <p class="sec-note">라이브 전용과 숏폼 전용을 나눠 운영합니다. 방송마다 세트와 카메라 구성을 새로 짜서 상품에 맞춥니다.</p>
@@ -673,7 +867,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>04</i> Broadcast Cases</p>
+          <p class="sec-label"><i>05</i> Broadcast Cases</p>
           <h2 id="cases-title">카테고리별 실제 방송 화면</h2>
         </div>
         <p class="sec-note">식품·건강식품·뷰티·리빙·지역특산물 20건. 카테고리를 눌러 확인하세요.</p>
@@ -851,7 +1045,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>05</i> Process</p>
+          <p class="sec-label"><i>06</i> Process</p>
           <h2 id="process-title">상담부터 방송 후 피드백까지</h2>
         </div>
         <p class="sec-note">상품과 플랜에 따라 범위는 달라지지만 순서는 같습니다.</p>
@@ -870,7 +1064,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>06</i> Service &amp; Price</p>
+          <p class="sec-label"><i>07</i> Service &amp; Price</p>
           <h2 id="plans-title">포함 범위가 다르면, 가격도 분명해야 합니다</h2>
         </div>
         <p class="sec-note">모든 금액은 VAT 별도입니다. 라이브는 60분 기준이며, 카메라 수와 포함 범위(연출·배너·현장 PD)에 따라 구분했습니다.</p>
@@ -992,7 +1186,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>07</i> Track Record</p>
+          <p class="sec-label"><i>08</i> Track Record</p>
           <h2 id="trust-title">기관 프로젝트와 방송 운영 이력</h2>
         </div>
         <p class="sec-note">지역 상품, 식품, 시즌 상품, 브랜드 라이브를 기획부터 진행까지 함께 운영해 왔습니다.</p>
@@ -1085,12 +1279,216 @@
     </div>
   </section>
 
+
+  <!-- 09 BRAND WALL -->
+  <section class="sec" id="brands" aria-labelledby="brands-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label"><i>09</i> Brand Wall</p>
+          <h2 id="brands-title">이 브랜드들과 함께 방송해 왔습니다</h2>
+        </div>
+        <p class="sec-note">브랜드 공식 홈페이지와 공식 스토어에서 받은 로고 원본을 그대로 모았습니다. 지난 방송에서 함께한 브랜드를 가나다순으로 정리했습니다.</p>
+      </div>
+      <div class="wall-stats">
+        <div><b>179</b><span>공식 로고를 확보한<br>협업 브랜드</span></div>
+        <div><b>9</b><span>업종 카테고리<br>식품 &middot; 뷰티 &middot; 리빙 &middot; 반려동물 등</span></div>
+        <div><b>3,840<small style="font-size:14px">회+</small></b><span>누적 라이브 진행<br>(2021년부터)</span></div>
+      </div>
+      <div class="wall-hold" id="wallHold">
+        <div class="wall" aria-label="협업 브랜드 로고 179개">
+          <figure class=""><img src="assets/brands/b001.png" alt="결쎄라 로고" title="결쎄라" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b002.png" alt="고기터미널 로고" title="고기터미널" loading="lazy" decoding="async"></figure>
+          <figure class="tile-dark"><img src="assets/brands/b003.png" alt="고레카레 로고" title="고레카레" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b004.png" alt="곱찬집 로고" title="곱찬집" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b005.png" alt="공구명장 로고" title="공구명장" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b006.png" alt="광동생활건강 로고" title="광동생활건강" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b007.png" alt="구름달옥수수 로고" title="구름달옥수수" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b008.png" alt="귀빈정 로고" title="귀빈정" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b009.png" alt="그레이스미스 로고" title="그레이스미스" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b010.png" alt="그린팜 로고" title="그린팜" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b011.png" alt="글루바인 로고" title="글루바인" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b012.png" alt="글루타셀 로고" title="글루타셀" loading="lazy" decoding="async"></figure>
+          <figure class="tile-dark"><img src="assets/brands/b013.png" alt="김동완 로고" title="김동완" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b014.png" alt="남선생 로고" title="남선생" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b015.png" alt="내추럴캠프 로고" title="내추럴캠프" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b016.png" alt="넛츠온 로고" title="넛츠온" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b017.png" alt="네리아 로고" title="네리아" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b018.png" alt="노붐 로고" title="노붐" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b019.png" alt="누팬트리 로고" title="누팬트리" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b020.png" alt="뉴트리미 로고" title="뉴트리미" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b021.png" alt="뉴트리원 로고" title="뉴트리원" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b022.png" alt="닥터가 로고" title="닥터가" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b023.png" alt="닥터멜락신 로고" title="닥터멜락신" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b024.png" alt="닥터핏 로고" title="닥터핏" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b025.png" alt="닥터효 로고" title="닥터효" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b026.png" alt="대웅 로고" title="대웅" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b027.png" alt="대원리프레쉬 로고" title="대원리프레쉬" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b028.png" alt="대진필터 로고" title="대진필터" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b029.png" alt="대한명가 로고" title="대한명가" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b030.png" alt="더비랩 로고" title="더비랩" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b031.png" alt="덕화명란 로고" title="덕화명란" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b032.png" alt="도두수산 로고" title="도두수산" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b033.png" alt="동인축산 로고" title="동인축산" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b034.png" alt="두류헌 로고" title="두류헌" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b035.png" alt="딜팩토리 로고" title="딜팩토리" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b036.png" alt="따사룸 로고" title="따사룸" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b037.png" alt="떡뜨래 로고" title="떡뜨래" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b038.png" alt="라마트리 로고" title="라마트리" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b039.png" alt="라이온 로고" title="라이온" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b040.png" alt="라포그(푸디) 로고" title="라포그(푸디)" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b041.png" alt="레시피박스 로고" title="레시피박스" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b042.png" alt="로테아 로고" title="로테아" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b043.png" alt="루앤 로고" title="루앤" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b044.png" alt="룸디 로고" title="룸디" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b045.png" alt="르메이드 로고" title="르메이드" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b046.png" alt="리드볼트 로고" title="리드볼트" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b047.png" alt="리상회 로고" title="리상회" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b048.png" alt="리젠바이오 로고" title="리젠바이오" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b049.png" alt="릴리프랩 로고" title="릴리프랩" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b050.png" alt="링티 로고" title="링티" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b051.png" alt="마들푸드 로고" title="마들푸드" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b052.png" alt="마르쿠진 로고" title="마르쿠진" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b053.png" alt="마인드마이 로고" title="마인드마이" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b054.png" alt="말콤 로고" title="말콤" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b055.png" alt="맑은농장 로고" title="맑은농장" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b056.png" alt="모어플러스 로고" title="모어플러스" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b057.png" alt="미라클뮤즈 로고" title="미라클뮤즈" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b058.png" alt="미쓰리 로고" title="미쓰리" loading="lazy" decoding="async"></figure>
+          <figure class="tile-dark"><img src="assets/brands/b059.png" alt="미앤미 로고" title="미앤미" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b060.png" alt="바리미 로고" title="바리미" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b061.png" alt="방가네(신성에프앤씨) 로고" title="방가네(신성에프앤씨)" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b062.png" alt="배마마 로고" title="배마마" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b063.png" alt="베러펫 로고" title="베러펫" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b064.png" alt="베이직온 로고" title="베이직온" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b065.png" alt="베픈 로고" title="베픈" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b066.png" alt="보니앤제이 로고" title="보니앤제이" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b067.png" alt="보름달김치 로고" title="보름달김치" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b068.png" alt="비더스킨 로고" title="비더스킨" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b069.png" alt="비비랩 로고" title="비비랩" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b070.png" alt="비비안 로고" title="비비안" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b071.png" alt="비상주어때 로고" title="비상주어때" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b072.png" alt="비타민하우스 로고" title="비타민하우스" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b073.png" alt="빅토리아앤프렌즈 로고" title="빅토리아앤프렌즈" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b074.png" alt="빽사이신 로고" title="빽사이신" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b075.png" alt="사노셀 로고" title="사노셀" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b076.png" alt="사봉 로고" title="사봉" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b077.png" alt="사이언숯(이브차콜) 로고" title="사이언숯(이브차콜)" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b078.png" alt="사임당한과 로고" title="사임당한과" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b079.png" alt="상림원 로고" title="상림원" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b080.png" alt="새봄푸드 로고" title="새봄푸드" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b081.png" alt="새앙머리 로고" title="새앙머리" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b082.png" alt="생즙연구소 로고" title="생즙연구소" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b083.png" alt="샤오미 로고" title="샤오미" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b084.png" alt="서울깍두기 로고" title="서울깍두기" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b085.png" alt="소셜빈 로고" title="소셜빈" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b086.png" alt="소프트팩 로고" title="소프트팩" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b087.png" alt="솜씨가 로고" title="솜씨가" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b088.png" alt="송병장 로고" title="송병장" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b089.png" alt="쇼코즈 로고" title="쇼코즈" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b090.png" alt="순수백과 로고" title="순수백과" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b091.png" alt="쉬안 로고" title="쉬안" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b092.png" alt="스킨부탁 로고" title="스킨부탁" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b093.png" alt="스파밸리 로고" title="스파밸리" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b094.png" alt="시골내음 로고" title="시골내음" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b095.png" alt="시후주얼리 로고" title="시후주얼리" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b096.png" alt="신세계푸드 로고" title="신세계푸드" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b097.png" alt="실리프랑 로고" title="실리프랑" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b098.png" alt="쌍교숯불갈비 로고" title="쌍교숯불갈비" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b099.png" alt="아담공방(아름다운연구소) 로고" title="아담공방(아름다운연구소)" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b100.png" alt="아르니 로고" title="아르니" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b101.png" alt="아르뜨 로고" title="아르뜨" loading="lazy" decoding="async"></figure>
+          <figure class="tile-dark"><img src="assets/brands/b102.png" alt="아산맑은몰 로고" title="아산맑은몰" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b103.png" alt="아워케미 로고" title="아워케미" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b104.png" alt="아이아움 로고" title="아이아움" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b105.png" alt="아임아임(아이앤디디) 로고" title="아임아임(아이앤디디)" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b106.png" alt="안동마데이 로고" title="안동마데이" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b107.png" alt="안산시상권활성화재단 로고" title="안산시상권활성화재단" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b108.png" alt="애플린 로고" title="애플린" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b109.png" alt="약재도감 로고" title="약재도감" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b110.png" alt="양의나라 로고" title="양의나라" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b111.png" alt="에넥스 로고" title="에넥스" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b112.png" alt="에버홈 로고" title="에버홈" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b113.png" alt="에브리윅 로고" title="에브리윅" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b114.png" alt="에스투 로고" title="에스투" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b115.png" alt="에코업 로고" title="에코업" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b116.png" alt="엘에스컴퍼니 로고" title="엘에스컴퍼니" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b117.png" alt="오가닉본(본플러스) 로고" title="오가닉본(본플러스)" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b118.png" alt="오어스 로고" title="오어스" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b119.png" alt="오키뷰티 로고" title="오키뷰티" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b120.png" alt="온시아 로고" title="온시아" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b121.png" alt="올라인 로고" title="올라인" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b122.png" alt="와이젠 로고" title="와이젠" loading="lazy" decoding="async"></figure>
+          <figure class="tile-dark"><img src="assets/brands/b123.png" alt="우리존 로고" title="우리존" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b124.png" alt="우리집식품 로고" title="우리집식품" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b125.png" alt="원오디오 로고" title="원오디오" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b126.png" alt="웰컷(오늘부터) 로고" title="웰컷(오늘부터)" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b127.png" alt="위드바나바 로고" title="위드바나바" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b128.png" alt="육육마켓 로고" title="육육마켓" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b129.png" alt="은정한과 로고" title="은정한과" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b130.png" alt="이경제 로고" title="이경제" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b131.png" alt="이너홈 로고" title="이너홈" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b132.png" alt="익수제약 로고" title="익수제약" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b133.png" alt="일농 로고" title="일농" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b134.png" alt="장수식품 로고" title="장수식품" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b135.png" alt="제주샘주 로고" title="제주샘주" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b136.png" alt="주디앤 로고" title="주디앤" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b137.png" alt="쥬리에떼 로고" title="쥬리에떼" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b138.png" alt="집에서먹자 로고" title="집에서먹자" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b139.png" alt="착한습관 로고" title="착한습관" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b140.png" alt="찰바 로고" title="찰바" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b141.png" alt="참연한우 로고" title="참연한우" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b142.png" alt="참이맛감자탕 로고" title="참이맛감자탕" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b143.png" alt="채움건강생활 로고" title="채움건강생활" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b144.png" alt="카스 로고" title="카스" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b145.png" alt="커먼멜로우 로고" title="커먼멜로우" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b146.png" alt="커버퀸(오퍼스코스메틱) 로고" title="커버퀸(오퍼스코스메틱)" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b147.png" alt="커피빌런 로고" title="커피빌런" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b148.png" alt="케일리가든 로고" title="케일리가든" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b149.png" alt="콘래드 로고" title="콘래드" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b150.png" alt="클레어 로고" title="클레어" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b151.png" alt="클레이스 로고" title="클레이스" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b152.png" alt="킴스 로고" title="킴스" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b153.png" alt="킹콩부대찌개 로고" title="킹콩부대찌개" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b154.png" alt="털보곱창(털보삼촌) 로고" title="털보곱창(털보삼촌)" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b155.png" alt="툴레 로고" title="툴레" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b156.png" alt="트윌링 로고" title="트윌링" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b157.png" alt="팀브레인즈 로고" title="팀브레인즈" loading="lazy" decoding="async"></figure>
+          <figure class="tile-dark"><img src="assets/brands/b158.png" alt="팜올리브 로고" title="팜올리브" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b159.png" alt="퍼니엠 로고" title="퍼니엠" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b160.png" alt="퍼스널애드 로고" title="퍼스널애드" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b161.png" alt="페이스팩토리 로고" title="페이스팩토리" loading="lazy" decoding="async"></figure>
+          <figure class="tile-dark"><img src="assets/brands/b162.png" alt="펫츠놀로지 로고" title="펫츠놀로지" loading="lazy" decoding="async"></figure>
+          <figure class="tile-dark"><img src="assets/brands/b163.png" alt="퓨어뉴트리365 로고" title="퓨어뉴트리365" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b164.png" alt="프로게이너 로고" title="프로게이너" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b165.png" alt="프로셀컴퍼니 로고" title="프로셀컴퍼니" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b166.png" alt="플러스에어 로고" title="플러스에어" loading="lazy" decoding="async"></figure>
+          <figure class="tile-dark"><img src="assets/brands/b167.png" alt="플레이클린 로고" title="플레이클린" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b168.png" alt="플로리스 로고" title="플로리스" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b169.png" alt="피부미 로고" title="피부미" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b170.png" alt="피타니 로고" title="피타니" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b171.png" alt="한만두 로고" title="한만두" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b172.png" alt="해피미르 로고" title="해피미르" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b173.png" alt="헬로마이펫 로고" title="헬로마이펫" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b174.png" alt="호풍미 로고" title="호풍미" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b175.png" alt="홈리 로고" title="홈리" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b176.png" alt="홍코너 로고" title="홍코너" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b177.png" alt="휴도 로고" title="휴도" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b178.png" alt="힐링엘앤씨 로고" title="힐링엘앤씨" loading="lazy" decoding="async"></figure>
+          <figure class=""><img src="assets/brands/b179.png" alt="jcos 로고" title="jcos" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+      <button class="wall-more" type="button" id="wallMore" aria-expanded="false" aria-controls="wallHold">179개 로고 전체 보기</button>
+      <p class="footnote">로고를 확보한 브랜드 기준이며, 로고를 받지 못한 브랜드는 빠져 있습니다. 브랜드 로고의 권리는 각 브랜드에 있습니다.</p>
+    </div>
+  </section>
+
   <!-- 08 FAQ -->
   <section class="sec white" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>08</i> FAQ</p>
+          <p class="sec-label"><i>10</i> FAQ</p>
           <h2 id="faq-title">상담 전에 자주 묻는 것들</h2>
         </div>
         <p class="sec-note">더 궁금한 점은 카카오톡 채널로 바로 물어보셔도 됩니다.</p>
@@ -1103,6 +1501,17 @@
       </div>
     </div>
   </section>
+
+  <!-- VIDEO MODAL -->
+  <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vmodalTitle" hidden>
+    <div class="vmodal-inner">
+      <div class="vmodal-bar">
+        <strong id="vmodalTitle">숏폼</strong>
+        <button class="vmodal-close" type="button" id="vmodalClose" aria-label="닫기">닫기 &times;</button>
+      </div>
+      <video id="vmodalVideo" controls playsinline preload="none" poster=""></video>
+    </div>
+  </div>
 </main>
 
 <!-- CONTACT -->
@@ -1161,6 +1570,57 @@
         var label = tab.childNodes[0].textContent.trim();
         apply(tab.dataset.cat, label);
       });
+    });
+  })();
+
+  (function () {
+    var hold = document.getElementById('wallHold');
+    var more = document.getElementById('wallMore');
+    if (!hold || !more) return;
+    more.addEventListener('click', function () {
+      var open = hold.classList.toggle('open');
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = open ? '접기' : '179개 로고 전체 보기';
+      if (!open) { document.getElementById('brands').scrollIntoView({behavior: 'smooth'}); }
+    });
+  })();
+
+  (function () {
+    var modal = document.getElementById('vmodal');
+    if (!modal) return;
+    var video = document.getElementById('vmodalVideo');
+    var title = document.getElementById('vmodalTitle');
+    var closeBtn = document.getElementById('vmodalClose');
+    var lastFocus = null;
+    function open(src, name, poster) {
+      lastFocus = document.activeElement;
+      title.textContent = name || '숏폼';
+      video.poster = poster || '';
+      video.src = src;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+      closeBtn.focus();
+    }
+    function close() {
+      modal.hidden = true;
+      video.pause();
+      video.removeAttribute('src');
+      video.poster = '';
+      video.load();
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.querySelectorAll('[data-video]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        open(el.getAttribute('data-video'), el.getAttribute('data-title'), el.getAttribute('data-poster'));
+      });
+    });
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) close();
     });
   })();
 </script>
