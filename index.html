@@ -232,7 +232,10 @@
   .plan.featured .plan-cta a{background:var(--ink);border-color:var(--ink);color:#fff}
   .plan.featured .price{font-size:31px}
   .plan.featured .plan-cta a:hover{background:#14294A}
-  .ladder{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .block-cap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 12px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .block-cap::before{content:"";width:20px;height:1px;background:var(--gold);flex:none}
+  .block-cap span{font-size:13px;font-weight:500;color:var(--muted)}
+  .ladder{display:grid;grid-template-columns:repeat(4,1fr);margin-top:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .ladder div{padding:11px 16px;border-left:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.5}
   .ladder div:first-child{border-left:0;padding-left:0}
   .ladder b{display:block;font-family:var(--latin);font-size:14px;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px}
@@ -1105,7 +1108,7 @@
           <h3>실속 라이브</h3>
           <div class="price">25만<small>원~</small></div>
           <p class="vat">VAT 별도 · 60분 기준</p>
-          <p class="scope"><b>건강기능식품 · 건강식품</b><em>조리·시연 없는 설명형 방송 (1인 송출 · 1캠)</em></p>
+          <p class="scope"><b>건강기능식품 · 건강식품</b><em>조리·시연 없는 설명형 방송 · 1인 송출 1캠</em></p>
           <ul>
             <li><b>1캠</b> 1인 송출 · 설명형 진행</li>
             <li>기본 VMD 테이블 세팅</li>
@@ -1120,8 +1123,7 @@
           <h3>예산 절감형 2캠~멀티캠</h3>
           <div class="price">33.9만<small>원~</small></div>
           <p class="vat">VAT 별도 · 60분 기준</p>
-          <p class="was">Standard 대비 <b>+8.9만 원</b></p>
-          <p class="scope"><b>1인 송출 · 2캠~멀티캠 연출</b><em>큐시트 · 맞춤 VMD · 특전 배너</em></p>
+          <p class="scope"><b>1인 송출 · 2캠~멀티캠 연출</b><em>Standard +8.9만 원 · 큐시트 · VMD</em></p>
           <ul>
             <li><b>2캠~멀티캠</b> 1인 송출 연출</li>
             <li><b>큐시트</b> 작성 · 방송 연출·기획</li>
@@ -1137,8 +1139,7 @@
           <h3>3캠 감독 &amp; 쇼호스트 패키지</h3>
           <div class="price">42.9만<small>원~</small></div>
           <p class="vat">VAT 별도 · 60분 기준</p>
-          <p class="was">Deluxe 대비 <b>+9만 원</b></p>
-          <p class="scope"><b>정면캠 · 측면캠 · 하이캠 3캠</b><em>전담 감독(PD) &amp; 쇼호스트 패키지</em></p>
+          <p class="scope"><b>정면캠 · 측면캠 · 하이캠 3캠</b><em>Deluxe +9만 원 · 감독(PD) &amp; 쇼호스트</em></p>
           <ul>
             <li><b>3캠 멀티캠</b> 정면 · 측면 · 하이캠</li>
             <li><b>전담 감독(PD)</b> 현장 총괄</li>
@@ -1166,6 +1167,7 @@
         </div>
       </div>
 
+      <p class="block-cap">프로모션 패키지 <span>위 요금제와 별도로, 1회 방송을 묶은 결합 상품</span></p>
       <div class="promos">
         <div class="promo">
           <span class="promo-kicker">신규 런칭 특가 · LIVE + SHORT-CLIP</span>
@@ -1223,11 +1225,12 @@
         </div>
       </div>
 
+      <p class="block-cap">한눈에 보는 4단계 <span>VAT 별도 · 60분 기준</span></p>
       <div class="ladder">
-        <div><b>25만 원</b>스탠다드 · 건기식/설명형 1인 송출 (1캠)</div>
-        <div><b>33.9만 원</b>디럭스 · 예산 절감형 2캠~멀티캠 (1인 송출)</div>
-        <div><b>42.9만 원</b>프리미엄 · 3캠(정면·측면·하이캠) 감독 &amp; 쇼호스트 패키지</div>
-        <div><b>59만 원</b>디럭스 + 비출연 숏폼 1편 결합 (정가 68.9만)</div>
+        <div><b>25만 원</b>스탠다드 · 건기식/설명형 · 1인 송출 1캠</div>
+        <div><b>33.9만 원</b>디럭스 · 예산 절감형 2캠~멀티캠</div>
+        <div><b>42.9만 원</b>프리미엄 · 3캠 · 감독 &amp; 쇼호스트</div>
+        <div><b>월 100만 원</b>엔터프라이즈 · 정기 운영 (월 2회 이상)</div>
       </div>
 
       <div class="pay-box">
