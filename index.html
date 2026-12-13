@@ -104,38 +104,44 @@
   .metric b small{font-family:var(--sans);font-size:13px;font-weight:600;margin-left:3px;letter-spacing:0;color:rgba(255,255,255,.82)}
   .metric span{display:block;font-size:13.5px;color:rgba(255,255,255,.76);margin-top:7px;line-height:1.5}
 
-  /* brand rolling bar (hero 아래) */
-  .brand-roll{background:var(--paper);border-bottom:1px solid var(--line)}
-  .roll-inner{display:grid;grid-template-columns:196px 1fr;align-items:center;gap:30px;padding:18px 0}
-  .roll-label{padding-right:10px;border-right:1px solid var(--line)}
+  /* brand rolling bar (hero 아래) — 2줄 마퀴 */
+  .brand-roll{background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden}
+  .roll-inner{display:grid;grid-template-columns:186px 1fr;align-items:center;gap:28px;padding:22px 0}
+  .roll-label{padding-right:12px;border-right:1px solid var(--line)}
   .roll-label span{display:block;font-family:var(--latin);font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
   .roll-label b{display:block;font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:-.03em;line-height:1.35;margin-top:6px;color:var(--ink)}
-  .roll-viewport{position:relative;min-width:0;overflow:hidden;padding:4px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
-  .roll-track{display:flex;width:max-content;animation:brandRoll 48s linear infinite}
+  .roll-label em{display:block;font-style:normal;font-family:var(--latin);font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--muted-2);margin-top:7px;text-transform:uppercase}
+  .roll-rows{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .roll-viewport{position:relative;min-width:0;overflow:hidden;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+  .roll-track{display:flex;width:max-content;animation:brandRoll 64s linear infinite;will-change:transform}
+  .roll-track.rev{animation-direction:reverse;animation-duration:80s}
   .roll-viewport:hover .roll-track{animation-play-state:paused}
   @keyframes brandRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .roll-set{display:flex;align-items:center;gap:64px;padding-right:64px;flex:none}
-  .roll-set figure{margin:0;flex:none;height:44px;display:flex;align-items:center;justify-content:center;padding:0 8px}
-  .roll-set img{max-height:30px;width:auto;max-width:186px;object-fit:contain}
-  .roll-set figure.tile-dark{background:var(--ink);padding:0 18px}
-  .roll-set figure.tile-dark img{max-height:24px}
+  .roll-set{display:flex;align-items:center;gap:22px;padding-right:22px;flex:none}
+  .roll-set figure{margin:0;flex:none;height:42px;display:flex;align-items:center;justify-content:center;padding:0}
+  .roll-set img{height:38px;max-height:38px;width:auto;max-width:200px;object-fit:contain}
+  .roll-set figure.tile-dark{background:var(--ink);padding:0 10px;border-radius:1px}
+  .roll-set figure.tile-dark img{height:28px;max-height:28px}
   @media (prefers-reduced-motion:reduce){
-    .roll-track{animation:none;padding-left:14px}
+    .roll-track{animation:none}
+    .roll-viewport{overflow-x:auto}
     .roll-viewport{-webkit-mask-image:none;mask-image:none}
   }
   @media (max-width:1020px){
-    .roll-inner{grid-template-columns:170px 1fr;gap:22px}
-    .roll-set{gap:48px;padding-right:48px}
+    .roll-inner{grid-template-columns:154px 1fr;gap:22px}
+    .roll-set{gap:20px;padding-right:20px}
   }
   @media (max-width:760px){
-    .roll-inner{grid-template-columns:1fr;gap:12px;padding:16px 0}
+    .roll-inner{grid-template-columns:1fr;gap:11px;padding:16px 0 18px}
     .roll-label{padding-right:0;border-right:0;display:flex;align-items:baseline;gap:9px}
     .roll-label b{font-size:15px;margin-top:0}
-    .roll-set{gap:38px;padding-right:38px}
-    .roll-set figure{height:40px;padding:0 4px}
-    .roll-set img{max-height:24px;max-width:136px}
-    .roll-set figure.tile-dark{padding:0 13px}
-    .roll-set figure.tile-dark img{max-height:20px}
+    .roll-label em{display:none}
+    .roll-rows{gap:8px}
+    .roll-set{gap:16px;padding-right:16px}
+    .roll-set figure{height:40px}
+    .roll-set img{height:36px;max-height:36px;max-width:150px}
+    .roll-set figure.tile-dark{padding:0 8px}
+    .roll-set figure.tile-dark img{height:26px;max-height:26px}
   }
 
   /* section base */
@@ -705,63 +711,165 @@
     <div class="wrap">
       <div class="metrics" aria-label="60FOCUS LIVE 주요 지표">
         <div class="metric"><b>3,840<small>회+</small></b><span>누적 라이브 진행 · 2021년부터</span></div>
-        <div class="metric"><b>178<small>개</small></b><span>공식 로고를 확보한 협업 브랜드</span></div>
-        <div class="metric"><b>4<small>캠</small></b><span>상시 4K 멀티캠</span></div>
-        <div class="metric"><b>139<small>건+</small></b><span>크몽 누적 · 평점 5.0</span></div>
+        <div class="metric"><b>1억 5천<small>+</small></b><span>단일 라이브 최고 매출</span></div>
+        <div class="metric"><b>4<small>캠</small></b><span>상시 4K 멀티캠 시스템</span></div>
+        <div class="metric"><b>2<small>개 동</small></b><span>라이브 A동 · 숏폼 B동 · 크로마키</span></div>
       </div>
     </div>
   </section>
 
-  <!-- BRAND ROLL -->
+  <!-- BRAND ROLL (2줄 마퀴) -->
   <section class="brand-roll" aria-label="주요 협업 브랜드 로고">
     <div class="wrap roll-inner">
       <div class="roll-label">
         <span>Brand Partners</span>
         <b>함께 방송한 브랜드</b>
       </div>
-      <div class="roll-viewport">
-        <div class="roll-track">
-          <div class="roll-set">
-            <figure><img src="assets/brands/b026.png" alt="" title="대웅" decoding="async"></figure>
-            <figure><img src="assets/brands/b096.png" alt="" title="신세계푸드" decoding="async"></figure>
-            <figure><img src="assets/brands/b070.png" alt="" title="비비안" decoding="async"></figure>
-            <figure><img src="assets/brands/b083.png" alt="" title="샤오미" decoding="async"></figure>
-            <figure class="tile-dark"><img src="assets/brands/b102.png" alt="" title="아산맑은몰" decoding="async"></figure>
-            <figure><img src="assets/brands/b107.png" alt="" title="안산시상권활성화재단" decoding="async"></figure>
-            <figure><img src="assets/brands/b031.png" alt="" title="덕화명란" decoding="async"></figure>
-            <figure><img src="assets/brands/b021.png" alt="" title="뉴트리원" decoding="async"></figure>
-            <figure><img src="assets/brands/b041.png" alt="" title="레시피박스" decoding="async"></figure>
-            <figure class="tile-dark"><img src="assets/brands/b167.png" alt="" title="플레이클린" decoding="async"></figure>
-            <figure><img src="assets/brands/b174.png" alt="" title="호풍미" decoding="async"></figure>
-            <figure><img src="assets/brands/b051.png" alt="" title="마들푸드" decoding="async"></figure>
-            <figure><img src="assets/brands/b052.png" alt="" title="마르쿠진" decoding="async"></figure>
-            <figure><img src="assets/brands/b157.png" alt="" title="팀브레인즈" decoding="async"></figure>
-            <figure><img src="assets/brands/b042.png" alt="" title="로테아" decoding="async"></figure>
-            <figure><img src="assets/brands/b063.png" alt="" title="베러펫" decoding="async"></figure>
-            <figure><img src="assets/brands/b007.png" alt="" title="구름달옥수수" decoding="async"></figure>
-            <figure><img src="assets/brands/b022.png" alt="" title="닥터가" decoding="async"></figure>
+      <div class="roll-rows">
+          <div class="roll-viewport">
+            <div class="roll-track">
+              <div class="roll-set">
+              <figure><img src="assets/brands/b026.png" alt="대웅 로고" title="대웅" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b096.png" alt="신세계푸드 로고" title="신세계푸드" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b070.png" alt="비비안 로고" title="비비안" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b083.png" alt="샤오미 로고" title="샤오미" loading="eager" decoding="async"></figure>
+              <figure class="tile-dark"><img src="assets/brands/b102.png" alt="아산맑은몰 로고" title="아산맑은몰" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b107.png" alt="안산시상권활성화재단 로고" title="안산시상권활성화재단" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b031.png" alt="덕화명란 로고" title="덕화명란" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b021.png" alt="뉴트리원 로고" title="뉴트리원" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b041.png" alt="레시피박스 로고" title="레시피박스" loading="eager" decoding="async"></figure>
+              <figure class="tile-dark"><img src="assets/brands/b167.png" alt="플레이클린 로고" title="플레이클린" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b174.png" alt="호풍미 로고" title="호풍미" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b051.png" alt="마들푸드 로고" title="마들푸드" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b052.png" alt="마르쿠진 로고" title="마르쿠진" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b157.png" alt="팀브레인즈 로고" title="팀브레인즈" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b042.png" alt="로테아 로고" title="로테아" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b063.png" alt="베러펫 로고" title="베러펫" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b007.png" alt="구름달옥수수 로고" title="구름달옥수수" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b022.png" alt="닥터가 로고" title="닥터가" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b144.png" alt="카스 로고" title="카스" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b111.png" alt="에넥스 로고" title="에넥스" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b177.png" alt="휴도 로고" title="휴도" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b050.png" alt="링티 로고" title="링티" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b058.png" alt="미쓰리 로고" title="미쓰리" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b076.png" alt="사봉 로고" title="사봉" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b085.png" alt="소셜빈 로고" title="소셜빈" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b103.png" alt="아워케미 로고" title="아워케미" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b145.png" alt="커먼멜로우 로고" title="커먼멜로우" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b150.png" alt="클레어 로고" title="클레어" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b152.png" alt="킴스 로고" title="킴스" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b078.png" alt="사임당한과 로고" title="사임당한과" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b112.png" alt="에버홈 로고" title="에버홈" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b130.png" alt="이경제 로고" title="이경제" loading="eager" decoding="async"></figure>
+              </div>
+              <div class="roll-set" aria-hidden="true">
+              <figure><img src="assets/brands/b026.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b096.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b070.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b083.png" alt="" loading="eager" decoding="async"></figure>
+              <figure class="tile-dark"><img src="assets/brands/b102.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b107.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b031.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b021.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b041.png" alt="" loading="eager" decoding="async"></figure>
+              <figure class="tile-dark"><img src="assets/brands/b167.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b174.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b051.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b052.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b157.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b042.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b063.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b007.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b022.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b144.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b111.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b177.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b050.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b058.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b076.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b085.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b103.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b145.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b150.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b152.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b078.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b112.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b130.png" alt="" loading="eager" decoding="async"></figure>
+              </div>
+            </div>
           </div>
-          <div class="roll-set" aria-hidden="true">
-            <figure><img src="assets/brands/b026.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b096.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b070.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b083.png" alt="" decoding="async"></figure>
-            <figure class="tile-dark"><img src="assets/brands/b102.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b107.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b031.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b021.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b041.png" alt="" decoding="async"></figure>
-            <figure class="tile-dark"><img src="assets/brands/b167.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b174.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b051.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b052.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b157.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b042.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b063.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b007.png" alt="" decoding="async"></figure>
-            <figure><img src="assets/brands/b022.png" alt="" decoding="async"></figure>
+          <div class="roll-viewport">
+            <div class="roll-track rev">
+              <div class="roll-set">
+              <figure><img src="assets/brands/b001.png" alt="결쎄라 로고" title="결쎄라" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b006.png" alt="광동생활건강 로고" title="광동생활건강" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b020.png" alt="뉴트리미 로고" title="뉴트리미" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b023.png" alt="닥터멜락신 로고" title="닥터멜락신" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b024.png" alt="닥터핏 로고" title="닥터핏" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b029.png" alt="대한명가 로고" title="대한명가" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b030.png" alt="더비랩 로고" title="더비랩" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b046.png" alt="리드볼트 로고" title="리드볼트" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b049.png" alt="릴리프랩 로고" title="릴리프랩" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b056.png" alt="모어플러스 로고" title="모어플러스" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b064.png" alt="베이직온 로고" title="베이직온" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b069.png" alt="비비랩 로고" title="비비랩" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b072.png" alt="비타민하우스 로고" title="비타민하우스" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b073.png" alt="빅토리아앤프렌즈 로고" title="빅토리아앤프렌즈" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b075.png" alt="사노셀 로고" title="사노셀" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b084.png" alt="서울깍두기 로고" title="서울깍두기" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b090.png" alt="순수백과 로고" title="순수백과" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b093.png" alt="스파밸리 로고" title="스파밸리" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b095.png" alt="시후주얼리 로고" title="시후주얼리" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b099.png" alt="아담공방 로고" title="아담공방" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b105.png" alt="아임아임 로고" title="아임아임" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b108.png" alt="애플린 로고" title="애플린" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b113.png" alt="에브리윅 로고" title="에브리윅" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b117.png" alt="오가닉본 로고" title="오가닉본" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b125.png" alt="원오디오 로고" title="원오디오" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b133.png" alt="일농 로고" title="일농" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b135.png" alt="제주샘주 로고" title="제주샘주" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b143.png" alt="채움건강생활 로고" title="채움건강생활" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b155.png" alt="툴레 로고" title="툴레" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b161.png" alt="페이스팩토리 로고" title="페이스팩토리" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b169.png" alt="피부미 로고" title="피부미" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b179.png" alt="jcos 로고" title="jcos" loading="eager" decoding="async"></figure>
+              </div>
+              <div class="roll-set" aria-hidden="true">
+              <figure><img src="assets/brands/b001.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b006.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b020.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b023.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b024.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b029.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b030.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b046.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b049.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b056.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b064.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b069.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b072.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b073.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b075.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b084.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b090.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b093.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b095.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b099.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b105.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b108.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b113.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b117.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b125.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b133.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b135.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b143.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b155.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b161.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b169.png" alt="" loading="eager" decoding="async"></figure>
+              <figure><img src="assets/brands/b179.png" alt="" loading="eager" decoding="async"></figure>
+              </div>
+            </div>
           </div>
-        </div>
       </div>
     </div>
   </section>
@@ -1411,7 +1519,7 @@
         <div><i>Public</i><b>안산시 상권활성화재단</b><span>지역 소상공인 상품 라이브커머스 기획·진행</span></div>
         <div><i>Agriculture</i><b>아산시 농협 「아산맑은몰」</b><span>농산물·지역 특산물 라이브 디렉터 수행 (2025)</span></div>
         <div><i>Channel</i><b>네이버 쇼핑라이브 2,000회+</b><span>누적 라이브 3,840회+ · 쿠팡 공식 추천 크리에이터</span></div>
-        <div><i>Service</i><b>크몽 누적 139건+ · 평점 5.0</b><span>기획·제작·숏폼까지 원스톱 운영</span></div>
+        <div><i>Service</i><b>전 채널 원스톱 운영</b><span>기획·제작·숏폼까지 한 팀에서</span></div>
       </div>
 
       <!-- 07-1 PROOF: sales data & press -->
@@ -1507,13 +1615,13 @@
         <p class="sec-note">브랜드 공식 홈페이지와 공식 스토어에서 받은 로고 원본을 그대로 모았습니다. 지난 방송에서 함께한 브랜드를 가나다순으로 정리했습니다.</p>
       </div>
       <div class="wall-stats">
-        <div><b>178</b><span>공식 로고를 확보한<br>협업 브랜드</span></div>
+        <div><b style="font-size:19px;font-weight:700;letter-spacing:-.02em">함께 방송한 브랜드</b><span>업종별 · 가나다순 정리</span></div>
         <div><b>9</b><span>업종 카테고리<br>식품 &middot; 뷰티 &middot; 리빙 &middot; 반려동물 등</span></div>
         <div><b>3,840<small style="font-size:14px">회+</small></b><span>누적 라이브 진행<br>(2021년부터)</span></div>
       </div>
 
       <p class="block-cap">주요 협업 브랜드 <span>브랜드 공식 홈페이지·공식 스토어에서 받은 로고 원본</span></p>
-      <div class="wall-core" aria-label="주요 협업 브랜드 로고 18개">
+      <div class="wall-core" aria-label="주요 협업 브랜드 로고">
         <figure class=""><img src="assets/brands/b026.png" alt="대웅 로고" title="대웅" loading="lazy" decoding="async"></figure>
         <figure class=""><img src="assets/brands/b096.png" alt="신세계푸드 로고" title="신세계푸드" loading="lazy" decoding="async"></figure>
         <figure class=""><img src="assets/brands/b070.png" alt="비비안 로고" title="비비안" loading="lazy" decoding="async"></figure>
@@ -1532,11 +1640,29 @@
         <figure class=""><img src="assets/brands/b063.png" alt="베러펫 로고" title="베러펫" loading="lazy" decoding="async"></figure>
         <figure class=""><img src="assets/brands/b007.png" alt="구름달옥수수 로고" title="구름달옥수수" loading="lazy" decoding="async"></figure>
         <figure class=""><img src="assets/brands/b022.png" alt="닥터가 로고" title="닥터가" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b144.png" alt="카스 로고" title="카스" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b111.png" alt="에넥스 로고" title="에넥스" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b177.png" alt="휴도 로고" title="휴도" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b050.png" alt="링티 로고" title="링티" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b058.png" alt="미쓰리 로고" title="미쓰리" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b076.png" alt="사봉 로고" title="사봉" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b085.png" alt="소셜빈 로고" title="소셜빈" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b103.png" alt="아워케미 로고" title="아워케미" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b145.png" alt="커먼멜로우 로고" title="커먼멜로우" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b150.png" alt="클레어 로고" title="클레어" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b152.png" alt="킴스 로고" title="킴스" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b078.png" alt="사임당한과 로고" title="사임당한과" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b112.png" alt="에버홈 로고" title="에버홈" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b130.png" alt="이경제 로고" title="이경제" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b001.png" alt="결쎄라 로고" title="결쎄라" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b006.png" alt="광동생활건강 로고" title="광동생활건강" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b020.png" alt="뉴트리미 로고" title="뉴트리미" loading="lazy" decoding="async"></figure>
+        <figure class=""><img src="assets/brands/b023.png" alt="닥터멜락신 로고" title="닥터멜락신" loading="lazy" decoding="async"></figure>
       </div>
 
-      <button class="more-toggle" type="button" id="wallMore" aria-expanded="false" aria-controls="wallFull">협업 브랜드 178개 전체 보기 <i aria-hidden="true">▾</i></button>
+      <button class="more-toggle" type="button" id="wallMore" aria-expanded="false" aria-controls="wallFull">협업 브랜드 전체 보기 <i aria-hidden="true">▾</i></button>
       <div class="wall-full" id="wallFull" hidden>
-        <div class="wall" aria-label="협업 브랜드 로고 178개">
+        <div class="wall" aria-label="협업 브랜드 로고 전체">
           <figure class=""><img src="assets/brands/b001.png" alt="결쎄라 로고" title="결쎄라" loading="lazy" decoding="async"></figure>
           <figure class=""><img src="assets/brands/b002.png" alt="고기터미널 로고" title="고기터미널" loading="lazy" decoding="async"></figure>
           <figure class="tile-dark"><img src="assets/brands/b003.png" alt="고레카레 로고" title="고레카레" loading="lazy" decoding="async"></figure>
@@ -1717,7 +1843,7 @@
           <figure class=""><img src="assets/brands/b179.png" alt="jcos 로고" title="jcos" loading="lazy" decoding="async"></figure>
         </div>
       </div>
-      <p class="footnote">로고를 확보한 브랜드 기준이며, 로고를 받지 못한 브랜드는 빠져 있습니다. 브랜드 로고의 권리는 각 브랜드에 있습니다.</p>
+      <p class="footnote">브랜드 로고의 권리는 각 브랜드에 있습니다.</p>
     </div>
   </section>
 
@@ -1837,7 +1963,7 @@
   })();
 
   (function () {
-    [['wallFull', 'wallMore', '협업 브랜드 178개 전체 보기'], ['faqMore', 'faqMoreBtn', '자주 묻는 질문 더 보기']].forEach(function (pair) {
+    [['wallFull', 'wallMore', '협업 브랜드 전체 보기'], ['faqMore', 'faqMoreBtn', '자주 묻는 질문 더 보기']].forEach(function (pair) {
       var box = document.getElementById(pair[0]);
       var btn = document.getElementById(pair[1]);
       if (!box || !btn) return;
