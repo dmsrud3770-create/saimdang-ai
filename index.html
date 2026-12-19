@@ -469,6 +469,46 @@
   .edit-only .btn{flex:none;padding:18px 34px;font-size:17px;letter-spacing:-.01em;box-shadow:0 10px 24px rgba(10,26,47,.14)}
   .edit-only .btn i{font-size:17px}
 
+  /* set portfolio */
+  .pf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 22px}
+  .pf-more[hidden]{display:none}
+  .pf-more{margin-top:28px}
+  .pf-card{margin:0}
+  .pf-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .pf-shot{display:block;position:relative;width:100%;aspect-ratio:9/16;margin:0;padding:0;border:0;background:#EDEAE2;overflow:hidden;cursor:pointer;appearance:none;font:inherit}
+  .pf-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .pf-shot:hover img{transform:scale(1.035)}
+  .pf-shot:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .pf-cap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:11px 2px 0}
+  .pf-copy{min-width:0}
+  .pf-no{display:block;font-family:var(--latin);font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--gold);margin-bottom:3px}
+  .pf-cap h3{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.45;margin:0;color:var(--ink)}
+  .pf-cap h3 span{font-weight:500;font-size:13.5px;color:var(--muted);letter-spacing:-.01em}
+  .pf-open{appearance:none;border:0;background:none;padding:2px 0;margin:0;flex:none;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--gold);cursor:pointer;letter-spacing:-.01em;white-space:nowrap}
+  .pf-open:hover{color:var(--ink)}
+
+  /* set portfolio modal */
+  .pfmodal{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,12,22,.94)}
+  .pfmodal[hidden]{display:none}
+  .pfmodal-inner{width:min(400px,calc(74vh * 9 / 16),100%);display:flex;flex-direction:column}
+  .pfmodal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 10px;color:#fff}
+  .pfmodal-title{min-width:0}
+  .pfmodal-title strong{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pfmodal-title span{display:block;font-family:var(--latin);font-size:11px;font-weight:600;letter-spacing:.13em;color:var(--gold-lt);margin-top:3px}
+  .pfmodal-close{appearance:none;flex:none;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-family:var(--sans);font-size:13px;padding:5px 10px;border-radius:2px;cursor:pointer}
+  .pfmodal-close:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+  .pfmodal-stage{position:relative}
+  .pfmodal-stage img{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#0A1A2F;border-radius:2px}
+  .pfmodal-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(10,26,47,.78);color:#fff;font-family:var(--latin);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;appearance:none}
+  .pfmodal-nav:hover{background:rgba(10,26,47,.98);border-color:#fff}
+  .pfmodal-nav.prev{left:-52px}
+  .pfmodal-nav.next{right:-52px}
+  .pfmodal-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+  .pfmodal-tabs button{appearance:none;border:1px solid rgba(255,255,255,.3);background:none;color:rgba(255,255,255,.8);font-family:var(--sans);font-size:12.5px;font-weight:500;padding:8px 6px;border-radius:2px;cursor:pointer}
+  .pfmodal-tabs button:hover{border-color:#fff;color:#fff}
+  .pfmodal-tabs button[aria-pressed="true"]{background:var(--gold-lt);border-color:var(--gold-lt);color:#12233F;font-weight:600}
+  .pfmodal-tabs button[aria-pressed="true"]:hover{color:#12233F}
+
   /* video modal */
   .vmodal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,12,22,.9)}
   .vmodal[hidden]{display:none}
@@ -595,6 +635,17 @@
     .tabs{gap:5px;margin-bottom:14px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;-webkit-overflow-scrolling:touch}
     .tab{flex:none;padding:7px 10px;font-size:12px}
     .case-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+    .pf-grid{grid-template-columns:1fr;gap:20px}
+    .pf-more{margin-top:20px}
+    .pf-shots{gap:3px}
+    .pf-cap{padding-top:9px}
+    .pf-cap h3{font-size:14px}
+    .pf-cap h3 span{font-size:12.5px}
+    .pf-open{font-size:11.5px}
+    .pfmodal{padding:12px}
+    .pfmodal-inner{width:min(100%,calc(70vh * 9 / 16))}
+    .pfmodal-nav.prev{left:6px}
+    .pfmodal-nav.next{right:6px}
     .case-item .cid{display:none}
     .case-item h4{font-size:12.5px;line-height:1.4}
     .case-more-top{flex-wrap:wrap;gap:2px 8px;align-items:center}
@@ -698,6 +749,7 @@
       <a href="#shorts">숏폼 패키지</a>
       <a href="#director">대표 디렉터</a>
       <a href="#studio">스튜디오</a>
+      <a href="#portfolio">세트 포트폴리오</a>
       <a href="#cases">방송 사례</a>
       <a href="#brands">협업 브랜드</a>
       <a href="#plans">서비스·가격</a>
@@ -1414,12 +1466,176 @@
     </div>
   </section>
 
+  <!-- 05 SET PORTFOLIO -->
+  <section class="sec white" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label"><i>05</i> Set Portfolio</p>
+          <h2 id="portfolio-title">실제 방송 세팅 포트폴리오</h2>
+        </div>
+        <p class="sec-note">스튜디오 풀샷 · 진행 · 상품 디테일 3단 구성. 선물세트와 제철 상품 라이브 13세트를 방송 화면 그대로 담았습니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      </div>
+      <div class="pf-grid">
+        <article class="pf-card" data-pf-set="01" data-pf-title="고잇푸드 · 축산 선물세트">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="고잇푸드 축산 선물세트 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/01-goit-full.jpg" alt="고잇푸드 축산 선물세트 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="고잇푸드 축산 선물세트 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/01-goit-host.jpg" alt="고잇푸드 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="고잇푸드 축산 선물세트 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/01-goit-detail.jpg" alt="고잇푸드 축산 선물세트 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 01</span><h3>고잇푸드 <span>· 축산 선물세트</span></h3></div>
+            <button class="pf-open" type="button" aria-label="고잇푸드 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="02" data-pf-title="레모나다 · 아보카도오일">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="레모나다 아보카도오일 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/02-lemonada-full.jpg" alt="레모나다 아보카도오일 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="레모나다 아보카도오일 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/02-lemonada-host.jpg" alt="레모나다 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="레모나다 아보카도오일 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/02-lemonada-detail.jpg" alt="레모나다 아보카도오일 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 02</span><h3>레모나다 <span>· 아보카도오일</span></h3></div>
+            <button class="pf-open" type="button" aria-label="레모나다 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="03" data-pf-title="강릉은정한과 · 명절 한과">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="강릉은정한과 명절 한과 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/03-eunjeong-full.jpg" alt="강릉은정한과 명절 한과 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="강릉은정한과 명절 한과 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/03-eunjeong-host.jpg" alt="강릉은정한과 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="강릉은정한과 명절 한과 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/03-eunjeong-detail.jpg" alt="강릉은정한과 명절 한과 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 03</span><h3>강릉은정한과 <span>· 명절 한과</span></h3></div>
+            <button class="pf-open" type="button" aria-label="강릉은정한과 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="04" data-pf-title="뉴트리원 · 건강기능식품">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="뉴트리원 건강기능식품 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/04-nutrione-full.jpg" alt="뉴트리원 건강기능식품 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="뉴트리원 건강기능식품 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/04-nutrione-host.jpg" alt="뉴트리원 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="뉴트리원 건강기능식품 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/04-nutrione-detail.jpg" alt="뉴트리원 건강기능식품 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 04</span><h3>뉴트리원 <span>· 건강기능식품</span></h3></div>
+            <button class="pf-open" type="button" aria-label="뉴트리원 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="05" data-pf-title="덕화명란 · 수산·명란">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="덕화명란 수산·명란 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/05-deokhwa-full.jpg" alt="덕화명란 수산·명란 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="덕화명란 수산·명란 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/05-deokhwa-host.jpg" alt="덕화명란 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="덕화명란 수산·명란 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/05-deokhwa-detail.jpg" alt="덕화명란 수산·명란 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 05</span><h3>덕화명란 <span>· 수산·명란</span></h3></div>
+            <button class="pf-open" type="button" aria-label="덕화명란 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="06" data-pf-title="로얄조생귤 · 산지직송 과일">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="로얄조생귤 산지직송 과일 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/06-royal-full.jpg" alt="로얄조생귤 산지직송 과일 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="로얄조생귤 산지직송 과일 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/06-royal-host.jpg" alt="로얄조생귤 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="로얄조생귤 산지직송 과일 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/06-royal-detail.jpg" alt="로얄조생귤 산지직송 과일 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 06</span><h3>로얄조생귤 <span>· 산지직송 과일</span></h3></div>
+            <button class="pf-open" type="button" aria-label="로얄조생귤 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+      </div>
+      <div class="pf-more" id="pfMore" hidden>
+        <div class="pf-grid">
+        <article class="pf-card" data-pf-set="07" data-pf-title="사임당 한과 · 설 선물세트">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="사임당 한과 설 선물세트 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/07-saimdang-hangwa-full.jpg" alt="사임당 한과 설 선물세트 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="사임당 한과 설 선물세트 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/07-saimdang-hangwa-host.jpg" alt="사임당 한과 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="사임당 한과 설 선물세트 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/07-saimdang-hangwa-detail.jpg" alt="사임당 한과 설 선물세트 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 07</span><h3>사임당 한과 <span>· 설 선물세트</span></h3></div>
+            <button class="pf-open" type="button" aria-label="사임당 한과 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="08" data-pf-title="참연한우 · 한우 선물세트">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="참연한우 한우 선물세트 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/08-chamyeon-full.jpg" alt="참연한우 한우 선물세트 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="참연한우 한우 선물세트 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/08-chamyeon-host.jpg" alt="참연한우 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="참연한우 한우 선물세트 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/08-chamyeon-detail.jpg" alt="참연한우 한우 선물세트 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 08</span><h3>참연한우 <span>· 한우 선물세트</span></h3></div>
+            <button class="pf-open" type="button" aria-label="참연한우 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="09" data-pf-title="호풍미고구마 &amp; 설향딸기 · 고구마·딸기">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="호풍미고구마 &amp; 설향딸기 고구마·딸기 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/09-hopungmi-full.jpg" alt="호풍미고구마 &amp; 설향딸기 고구마·딸기 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="호풍미고구마 &amp; 설향딸기 고구마·딸기 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/09-hopungmi-host.jpg" alt="호풍미고구마 &amp; 설향딸기 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="호풍미고구마 &amp; 설향딸기 고구마·딸기 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/09-hopungmi-detail.jpg" alt="호풍미고구마 &amp; 설향딸기 고구마·딸기 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 09</span><h3>호풍미고구마 &amp; 설향딸기 <span>· 고구마·딸기</span></h3></div>
+            <button class="pf-open" type="button" aria-label="호풍미고구마 &amp; 설향딸기 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="10" data-pf-title="남원조생귤·황금향 · 제주 과일">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="남원조생귤·황금향 제주 과일 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/10-namwon-full.jpg" alt="남원조생귤·황금향 제주 과일 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="남원조생귤·황금향 제주 과일 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/10-namwon-host.jpg" alt="남원조생귤·황금향 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="남원조생귤·황금향 제주 과일 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/10-namwon-detail.jpg" alt="남원조생귤·황금향 제주 과일 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 10</span><h3>남원조생귤·황금향 <span>· 제주 과일</span></h3></div>
+            <button class="pf-open" type="button" aria-label="남원조생귤·황금향 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="11" data-pf-title="비타민하우스 · vhpro 건강기능식품">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="비타민하우스 vhpro 건강기능식품 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/11-vitaminhouse-full.jpg" alt="비타민하우스 vhpro 건강기능식품 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="비타민하우스 vhpro 건강기능식품 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/11-vitaminhouse-host.jpg" alt="비타민하우스 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="비타민하우스 vhpro 건강기능식품 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/11-vitaminhouse-detail.jpg" alt="비타민하우스 vhpro 건강기능식품 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 11</span><h3>비타민하우스 <span>· vhpro 건강기능식품</span></h3></div>
+            <button class="pf-open" type="button" aria-label="비타민하우스 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="12" data-pf-title="사임당 떡 · 명절·선물세트">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="사임당 떡 명절·선물세트 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/12-saimdang-tteok-full.jpg" alt="사임당 떡 명절·선물세트 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="사임당 떡 명절·선물세트 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/12-saimdang-tteok-host.jpg" alt="사임당 떡 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="사임당 떡 명절·선물세트 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/12-saimdang-tteok-detail.jpg" alt="사임당 떡 명절·선물세트 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 12</span><h3>사임당 떡 <span>· 명절·선물세트</span></h3></div>
+            <button class="pf-open" type="button" aria-label="사임당 떡 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        <article class="pf-card" data-pf-set="13" data-pf-title="제주수산물 · 갈치·수산">
+          <div class="pf-shots">
+            <button class="pf-shot" type="button" aria-label="제주수산물 갈치·수산 스튜디오 풀샷 크게 보기"><img src="assets/portfolio-2026/13-jeju-seafood-full.jpg" alt="제주수산물 갈치·수산 라이브 스튜디오 풀샷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="제주수산물 갈치·수산 진행 반신 컷 크게 보기"><img src="assets/portfolio-2026/13-jeju-seafood-host.jpg" alt="제주수산물 라이브 진행 반신 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+            <button class="pf-shot" type="button" aria-label="제주수산물 갈치·수산 상품 디테일 컷 크게 보기"><img src="assets/portfolio-2026/13-jeju-seafood-detail.jpg" alt="제주수산물 갈치·수산 라이브 상품 디테일 컷" width="540" height="960" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pf-cap">
+            <div class="pf-copy"><span class="pf-no">SET 13</span><h3>제주수산물 <span>· 갈치·수산</span></h3></div>
+            <button class="pf-open" type="button" aria-label="제주수산물 세 컷 크게 보기">3컷 크게 보기</button>
+          </div>
+        </article>
+        </div>
+      </div>
+      <button class="more-toggle" type="button" id="pfMoreBtn" aria-expanded="false" aria-controls="pfMore">전체 13세트 보기 <i aria-hidden="true">▾</i></button>
+      <p class="footnote">왼쪽부터 스튜디오 풀샷 · 진행(반신) · 상품 디테일 순서입니다. 사진 속 가격·혜택·행사 문구는 방송 당시의 내용입니다.</p>
+    </div>
+  </section>
+
   <!-- 04 CASES -->
   <section class="sec white" id="cases" aria-labelledby="cases-title">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>05</i> Broadcast Cases</p>
+          <p class="sec-label"><i>06</i> Broadcast Cases</p>
           <h2 id="cases-title">카테고리별 실제 방송 화면</h2>
         </div>
         <p class="sec-note">대표 6건을 먼저 보여드립니다. 식품·건강식품·뷰티·리빙·지역특산물 20건 전체는 카테고리별로 펼쳐 보실 수 있습니다.</p>
@@ -1603,7 +1819,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>06</i> Process</p>
+          <p class="sec-label"><i>07</i> Process</p>
           <h2 id="process-title">상담부터 방송 후 피드백까지</h2>
         </div>
         <p class="sec-note">상품과 플랜에 따라 범위는 달라지지만 순서는 같습니다.</p>
@@ -1622,7 +1838,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>07</i> Service &amp; Price</p>
+          <p class="sec-label"><i>08</i> Service &amp; Price</p>
           <h2 id="plans-title">포함 범위가 다르면, 가격도 분명해야 합니다</h2>
         </div>
         <p class="sec-note">모든 금액은 VAT 별도입니다. 라이브는 60분 기준이며, 카메라 수와 포함 범위(연출·배너·현장 PD)에 따라 구분했습니다.</p>
@@ -1780,7 +1996,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>08</i> Track Record</p>
+          <p class="sec-label"><i>09</i> Track Record</p>
           <h2 id="trust-title">기관 프로젝트와 방송 운영 이력</h2>
         </div>
         <p class="sec-note">지역 상품, 식품, 시즌 상품, 브랜드 라이브를 기획부터 진행까지 함께 운영해 왔습니다.</p>
@@ -1879,7 +2095,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>09</i> Brand Wall</p>
+          <p class="sec-label"><i>10</i> Brand Wall</p>
           <h2 id="brands-title">이 브랜드들과 함께 방송해 왔습니다</h2>
         </div>
         <p class="sec-note">브랜드 공식 홈페이지와 공식 스토어에서 받은 로고 원본을 그대로 모았습니다. 지난 방송에서 함께한 브랜드를 가나다순으로 정리했습니다.</p>
@@ -2132,7 +2348,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-label"><i>10</i> FAQ</p>
+          <p class="sec-label"><i>11</i> FAQ</p>
           <h2 id="faq-title">상담 전에 자주 묻는 것들</h2>
         </div>
         <p class="sec-note">더 궁금한 점은 카카오톡 채널로 바로 물어보셔도 됩니다.</p>
@@ -2164,6 +2380,29 @@
         <button class="vmodal-close" type="button" id="vmodalClose" aria-label="닫기">닫기 &times;</button>
       </div>
       <video id="vmodalVideo" controls playsinline preload="none" poster=""></video>
+    </div>
+  </div>
+
+  <!-- SET PORTFOLIO MODAL -->
+  <div class="pfmodal" id="pfmodal" role="dialog" aria-modal="true" aria-labelledby="pfmodalTitle" hidden>
+    <div class="pfmodal-inner">
+      <div class="pfmodal-bar">
+        <div class="pfmodal-title">
+          <strong id="pfmodalTitle">세트 포트폴리오</strong>
+          <span id="pfmodalCount"></span>
+        </div>
+        <button class="pfmodal-close" type="button" id="pfmodalClose" aria-label="닫기">닫기 &times;</button>
+      </div>
+      <div class="pfmodal-stage">
+        <button class="pfmodal-nav prev" type="button" id="pfmodalPrev" aria-label="이전 컷">&lsaquo;</button>
+        <img id="pfmodalImg" src="" alt="">
+        <button class="pfmodal-nav next" type="button" id="pfmodalNext" aria-label="다음 컷">&rsaquo;</button>
+      </div>
+      <div class="pfmodal-tabs" role="group" aria-label="컷 선택">
+        <button type="button" aria-pressed="true">스튜디오 풀샷</button>
+        <button type="button" aria-pressed="false">진행</button>
+        <button type="button" aria-pressed="false">상품 디테일</button>
+      </div>
     </div>
   </div>
 </main>
@@ -2249,7 +2488,7 @@
   })();
 
   (function () {
-    [['wallFull', 'wallMore', '협업 브랜드 전체 보기'], ['faqMore', 'faqMoreBtn', '자주 묻는 질문 더 보기']].forEach(function (pair) {
+    [['wallFull', 'wallMore', '협업 브랜드 전체 보기'], ['faqMore', 'faqMoreBtn', '자주 묻는 질문 더 보기'], ['pfMore', 'pfMoreBtn', '전체 13세트 보기']].forEach(function (pair) {
       var box = document.getElementById(pair[0]);
       var btn = document.getElementById(pair[1]);
       if (!box || !btn) return;
@@ -2298,6 +2537,80 @@
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !modal.hidden) close();
+    });
+  })();
+
+  (function () {
+    var pfModal = document.getElementById('pfmodal');
+    if (!pfModal) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.pf-card'));
+    if (!cards.length) return;
+    var imgEl = document.getElementById('pfmodalImg');
+    var titleEl = document.getElementById('pfmodalTitle');
+    var countEl = document.getElementById('pfmodalCount');
+    var closeBtn = document.getElementById('pfmodalClose');
+    var prevBtn = document.getElementById('pfmodalPrev');
+    var nextBtn = document.getElementById('pfmodalNext');
+    var tabBtns = Array.prototype.slice.call(pfModal.querySelectorAll('.pfmodal-tabs button'));
+    var cutLabels = ['스튜디오 풀샷', '진행', '상품 디테일'];
+    var curSet = 0, curCut = 0, lastFocus = null;
+    var sets = cards.map(function (card) {
+      var imgs = Array.prototype.slice.call(card.querySelectorAll('.pf-shot img'));
+      return {
+        title: card.getAttribute('data-pf-title') || '',
+        no: card.getAttribute('data-pf-set') || '',
+        shots: imgs.map(function (im) { return { src: im.getAttribute('src'), alt: im.getAttribute('alt') || '' }; })
+      };
+    });
+    function render() {
+      var set = sets[curSet];
+      var shot = set.shots[curCut] || set.shots[0];
+      imgEl.src = shot.src;
+      imgEl.alt = shot.alt;
+      titleEl.textContent = set.title;
+      countEl.textContent = 'SET ' + set.no + ' · ' + cutLabels[curCut] + ' ' + (curCut + 1) + ' / ' + set.shots.length;
+      tabBtns.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === curCut)); });
+    }
+    function step(d) {
+      var set = sets[curSet];
+      curCut = (curCut + d + set.shots.length) % set.shots.length;
+      render();
+    }
+    function open(setIdx, cutIdx, trigger) {
+      lastFocus = trigger || document.activeElement;
+      curSet = setIdx; curCut = cutIdx;
+      render();
+      pfModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+    function close() {
+      pfModal.hidden = true;
+      imgEl.removeAttribute('src');
+      imgEl.alt = '';
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    cards.forEach(function (card, si) {
+      var shots = Array.prototype.slice.call(card.querySelectorAll('.pf-shot'));
+      shots.forEach(function (btn, ci) {
+        btn.addEventListener('click', function () { open(si, ci, btn); });
+      });
+      var openBtn = card.querySelector('.pf-open');
+      if (openBtn) openBtn.addEventListener('click', function () { open(si, 0, openBtn); });
+    });
+    tabBtns.forEach(function (b, i) {
+      b.addEventListener('click', function () { curCut = i; render(); });
+    });
+    prevBtn.addEventListener('click', function () { step(-1); });
+    nextBtn.addEventListener('click', function () { step(1); });
+    closeBtn.addEventListener('click', close);
+    pfModal.addEventListener('click', function (e) { if (e.target === pfModal) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (pfModal.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
     });
   })();
 </script>
