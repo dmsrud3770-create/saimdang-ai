@@ -421,12 +421,15 @@
     }
     var params = {
       destination: destination,
-      page_location: window.location.href,
-      transport_type: 'beacon'
+      page_location: window.location.href
     };
     if (linkUrl) params.link_url = linkUrl;
     Object.keys(utm).forEach(function (k) { params[k] = utm[k]; });
-    if (callback) params.event_callback = callback;
+    if (callback) {
+      // 같은 탭에서 바로 이동할 때만 beacon으로 보낸다. (복사·새 탭 링크는 즉시 전송)
+      params.transport_type = 'beacon';
+      params.event_callback = callback;
+    }
     window.gtag('event', 'guide_cta_click', params);
   }
 
