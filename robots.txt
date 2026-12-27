@@ -4,7 +4,7 @@
 
 User-agent: *
 Allow: /
-Disallow: /go/
+Disallow: /saimdang-ai/go/
 
 # 검색 엔진 (Google, Naver Yeti, Daum, Bing, Apple)
 User-agent: Googlebot
@@ -13,7 +13,7 @@ User-agent: Daumoa
 User-agent: Bingbot
 User-agent: Applebot
 Allow: /
-Disallow: /go/
+Disallow: /saimdang-ai/go/
 
 # AI 검색·인용 크롤러 (OpenAI, Perplexity, Google, Anthropic, Apple, DuckDuckGo, Mistral, Cohere, Amazon, Meta)
 User-agent: OAI-SearchBot
@@ -33,6 +33,6 @@ User-agent: cohere-ai
 User-agent: Amazonbot
 User-agent: meta-externalagent
 Allow: /
-Disallow: /go/
+Disallow: /saimdang-ai/go/
 
 Sitemap: https://dmsrud3770-create.github.io/saimdang-ai/sitemap.xml
