@@ -424,13 +424,13 @@ textarea{resize:vertical;min-height:72px;line-height:1.45}
           <button class="swatch" data-theme="pink"><span class="dot" style="background:#F2B8C6"></span>핑크</button>
           <button class="swatch" data-theme="red"><span class="dot" style="background:#991B1B"></span>빨강</button>
           <button class="swatch" data-theme="black"><span class="dot" style="background:#111827"></span>검정</button>
+          <button class="swatch" data-theme="navy"><span class="dot" style="background:linear-gradient(135deg,#1B2E52 55%,#C79A52 55%)"></span>네이비·골드</button>
         </div>
 
         <p class="sec-title">계절 장식</p>
-        <div class="row4" id="iconBtns">
+        <div class="row3" id="iconBtns">
           <button class="btn-opt on" data-icon="none">없음</button>
-          <button class="btn-opt" data-icon="xmas">🎄 크리스마스</button>
-          <button class="btn-opt" data-icon="yearend">🥂 연말</button>
+          <button class="btn-opt" data-icon="newyear">✨ 2027 새해</button>
           <button class="btn-opt" data-icon="winter">☃️ 겨울</button>
         </div>
 
@@ -514,7 +514,8 @@ const THEMES = {
   butter:{name:'버터', bg1:'#FBF5E0', bg2:'#F4E3B0', card:'#FFFFFF', acc:'#1F4E34', acc2:'#C69836', ink:'#2C2218', sub:'#604E34', pillInk:'#FFFFFF', topInk:'#1F4E34', topTitle:'#2C2218'},
   pink:{name:'핑크', bg1:'#FFF5F7', bg2:'#FBE2E8', card:'#FFFFFF', acc:'#881337', acc2:'#E11D48', ink:'#2A1820', sub:'#704B58', pillInk:'#FFFFFF', topInk:'#881337', topTitle:'#2A1820'},
   red:{name:'빨강', bg1:'#A3161B', bg2:'#6E0B10', card:'#FFFFFF', acc:'#8E1118', acc2:'#D92D20', ink:'#1E1B18', sub:'#5B5347', pillInk:'#FFFFFF', topInk:'#FFE4E6', topTitle:'#FFFFFF'},
-  black:{name:'검정', bg1:'#1F2024', bg2:'#09090B', card:'#FFFFFF', acc:'#18181B', acc2:'#D97706', ink:'#18181B', sub:'#52525B', pillInk:'#FFFFFF', topInk:'#FBBF24', topTitle:'#FFFFFF'}
+  black:{name:'검정', bg1:'#1F2024', bg2:'#09090B', card:'#FFFFFF', acc:'#18181B', acc2:'#D97706', ink:'#18181B', sub:'#52525B', pillInk:'#FFFFFF', topInk:'#FBBF24', topTitle:'#FFFFFF'},
+  navy:{name:'네이비·골드', bg1:'#1B2E52', bg2:'#0B1830', card:'#FFFFFF', acc:'#172B4E', acc2:'#B5863E', ink:'#1E1B18', sub:'#5B5347', pillInk:'#FFFFFF', topInk:'#EAD2A0', topTitle:'#FFFFFF'}
 };
 const BANNED = [
   {w:'최고', tip:'"인기", "대표"로 바꾸세요'},
@@ -609,7 +610,9 @@ function loadLocal(){
     state.bg = localStorage.getItem('sb_pro_bg') || 'grad';
     state.font = localStorage.getItem('sb_pro_font') || 'Pretendard';
     state.shape = localStorage.getItem('sb_pro_shape') || 'round';
-    state.icon = localStorage.getItem('sb_pro_icon') || 'none';
+    // 예전 크리스마스·연말 장식은 2027 새해 장식으로 이어받는다.
+    const _ic = localStorage.getItem('sb_pro_icon') || 'none';
+    state.icon = (_ic === 'xmas' || _ic === 'yearend') ? 'newyear' : ((_ic === 'newyear' || _ic === 'winter') ? _ic : 'none');
     state.half = localStorage.getItem('sb_pro_half') || 'card';
     state.logoScale = parseFloat(localStorage.getItem('sb_pro_logoScale') || '1') || 1;
     state.tickets = parseInt(localStorage.getItem('sb_pro_tickets') || '0', 10) || 0;
@@ -762,7 +765,7 @@ function drawDefaultProduct(cx, cy, s, th){
   ctx.beginPath();
   ctx.arc(cx + s*0.1, cy + s*0.08, s*0.14, 0, Math.PI*2);
   ctx.fill();
-  ctx.fillStyle = th.sub;
+  ctx.fillStyle = (state.theme === 'black' || state.theme === 'red' || state.theme === 'navy') ? 'rgba(255,255,255,0.72)' : th.sub;
   ctx.font = `700 ${Math.round(s*0.08)}px Pretendard,sans-serif`;
   ctx.textAlign = 'center';
   ctx.fillText('상품 사진 영역', cx, cy + s*0.35);
@@ -859,7 +862,7 @@ function render(){
       ctx.fillRect(0,0,W,H);
     }
     if(state.bg === 'pattern'){
-      ctx.fillStyle = state.theme === 'black' ? 'rgba(251,191,36,0.14)' : (th.acc + '14');
+      ctx.fillStyle = state.theme === 'black' ? 'rgba(251,191,36,0.14)' : (state.theme === 'navy' ? 'rgba(234,210,160,0.18)' : (th.acc + '14'));
       for(let py=40*sc; py<H; py+=64*sc){
         for(let px=40*sc; px<W; px+=64*sc){
           ctx.beginPath(); ctx.arc(px, py, 4*sc, 0, Math.PI*2); ctx.fill();
@@ -915,35 +918,6 @@ function render(){
     }
     ctx.closePath(); ctx.fill(); ctx.restore();
   }
-  function drawTree(cx, cy, s){
-    ctx.save();
-    // 아까 예시처럼 별·방울 없는 깔끔한 단색 실루엣 트리로 은은하게
-    ctx.globalAlpha = 0.55;
-    ctx.fillStyle = state.theme === 'red' ? '#0F3D24' : (state.theme === 'creamgreen' ? '#14452F' : '#1F5137');
-    ctx.beginPath(); ctx.moveTo(cx, cy-32*s); ctx.lineTo(cx-20*s, cy-6*s); ctx.lineTo(cx+20*s, cy-6*s); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(cx, cy-18*s); ctx.lineTo(cx-26*s, cy+9*s); ctx.lineTo(cx+26*s, cy+9*s); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(cx, cy-3*s); ctx.lineTo(cx-32*s, cy+24*s); ctx.lineTo(cx+32*s, cy+24*s); ctx.closePath(); ctx.fill();
-    ctx.restore();
-  }
-  function drawSnowman(cx, cy, s){
-    ctx.save();
-    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2*s;
-    ctx.beginPath(); ctx.arc(cx, cy+14*s, 18*s, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx, cy-10*s, 13*s, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-    // 빨간 목도리 & 모자
-    ctx.fillStyle = '#EF4444';
-    rrect(cx-13*s, cy+1*s, 26*s, 6*s, 3*s); ctx.fill();
-    ctx.fillStyle = '#1E293B';
-    ctx.fillRect(cx-12*s, cy-23*s, 24*s, 4*s);
-    ctx.fillRect(cx-8*s, cy-33*s, 16*s, 11*s);
-    // 눈 & 당근 코
-    ctx.fillStyle = '#1E293B';
-    ctx.beginPath(); ctx.arc(cx-4*s, cy-12*s, 2*s, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(cx+4*s, cy-12*s, 2*s, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#F97316';
-    ctx.beginPath(); ctx.moveTo(cx, cy-9*s); ctx.lineTo(cx+8*s, cy-7*s); ctx.lineTo(cx, cy-5*s); ctx.closePath(); ctx.fill();
-    ctx.restore();
-  }
   function drawSparkle(cx, cy, r, color){
     ctx.save(); ctx.fillStyle = color; ctx.beginPath();
     ctx.moveTo(cx, cy-r); ctx.quadraticCurveTo(cx, cy, cx+r, cy);
@@ -970,20 +944,49 @@ function render(){
     if(maxY){
       ctx.beginPath(); ctx.rect(0, 0, W, maxY); ctx.clip();
     }
-    if(iconMode === 'xmas'){
-      // 겉 배경 좌우 가장자리에만 단색 트리가 살짝 걸쳐서 묻어나오는 느낌
-      const trees = [
-        [34*sc, 430*sc, 2.5], [W-34*sc, 320*sc, 2.3],
-        [28*sc, 980*sc, 2.7], [W-30*sc, 860*sc, 2.4],
-        [36*sc, 1460*sc, 2.4], [W-32*sc, 1360*sc, 2.6]
+    if(iconMode === 'newyear'){
+      // 2027 새해: 절제된 샴페인 골드 스파클 + 위쪽 가운데 '2027' 마크 (트리·산타 같은 과한 장식 없음)
+      const dark = state.theme === 'red' || state.theme === 'black' || state.theme === 'navy';
+      const g1 = dark ? '#E9C77E' : '#B7873B';
+      const g2 = dark ? '#FFF3D6' : '#D8B36C';
+      // 흰 카드(116~964) 밖 가장자리와 위쪽 모서리에만 작게
+      const stars = [
+        [62, 112, 11, g1], [W-60, 152, 14, g2],
+        [52, 470, 10, g2], [W-48, 410, 8, g2],
+        [W-54, 590, 13, g1], [54, 800, 8, g1],
+        [W-50, 900, 9, g2], [50, 1110, 12, g1],
+        [W-54, 1230, 10, g2], [56, 1330, 8, g2]
       ];
-      trees.forEach(([tx,ty,ts])=> drawTree(tx, ty, ts*sc));
-    }else if(iconMode === 'yearend'){
-      const col1 = state.theme === 'black' ? '#FDE68A' : '#FBBF24';
-      const col2 = '#FFFFFF';
-      [[58,340,18,col1],[W-58,380,18,col1],[50,740,14,col2],[W-50,780,14,col2],[60,1200,16,col1],[W-60,1180,16,col1]].forEach(([sx,sy,sr,scol])=>{
-        ctx.save(); ctx.globalAlpha = 0.6; drawSparkle(sx*sc, sy*sc, sr*sc, scol); ctx.restore();
+      stars.forEach(([sx,sy,sr,scol])=>{
+        ctx.save(); ctx.globalAlpha = 0.8; drawSparkle(sx*sc, sy*sc, sr*sc, scol); ctx.restore();
       });
+      [[96, 330, 3.2, g1], [W-94, 700, 3, g2], [84, 980, 2.8, g2], [W-88, 1150, 3, g1]].forEach(([px,py,pr,col])=>{
+        ctx.save(); ctx.globalAlpha = 0.65; ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(px*sc, py*sc, pr*sc, 0, Math.PI*2); ctx.fill(); ctx.restore();
+      });
+      // 위쪽 가운데 '2027' 마크 — 꾸미기 모드(위쪽 띠)에서는 자리를 비워 둔다
+      if(!(maxY && maxY < 230*sc)){
+        const markY = 104*sc;
+        const digits = '2027';
+        const gap = 15*sc;
+        ctx.save();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = `800 ${Math.round(34*sc)}px Hahmlet, Georgia, serif`;
+        const ws = digits.split('').map(ch=>ctx.measureText(ch).width);
+        const total = ws.reduce((a,b)=>a+b, 0) + gap*(digits.length - 1);
+        ctx.fillStyle = g1; ctx.globalAlpha = 0.92;
+        let dx = W/2 - total/2;
+        for(let i=0;i<digits.length;i++){
+          ctx.fillText(digits[i], dx + ws[i]/2, markY);
+          dx += ws[i] + gap;
+        }
+        ctx.strokeStyle = g1; ctx.lineWidth = Math.max(1.2, 1.6*sc); ctx.lineCap = 'round';
+        ctx.globalAlpha = 0.5;
+        const off = 22*sc, len = 92*sc;
+        ctx.beginPath(); ctx.moveTo(W/2 - total/2 - off - len, markY); ctx.lineTo(W/2 - total/2 - off, markY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W/2 + total/2 + off, markY); ctx.lineTo(W/2 + total/2 + off + len, markY); ctx.stroke();
+        ctx.restore();
+      }
     }else if(iconMode === 'winter'){
       [[64,400,18],[W-64,340,16],[58,860,20],[W-58,820,18],[64,1320,18],[W-64,1280,20]].forEach(([fx,fy,fr])=>{
         ctx.save(); ctx.globalAlpha = 0.55; drawSnowflake(fx*sc, fy*sc, fr*sc, '#BAE6FD'); ctx.restore();
