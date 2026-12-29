@@ -212,6 +212,7 @@ textarea{resize:vertical;min-height:72px;line-height:1.45}
 .price-warn[hidden]{display:none}
 .price-warn span{flex:1 1 190px;min-width:0}
 .price-warn button{font:inherit;font-size:12px;font-weight:900;padding:8px 12px;border-radius:10px;border:none;background:var(--acc);color:var(--accInk);cursor:pointer;white-space:nowrap}
+.price-warn button.ghost{background:transparent;color:var(--warn);border:1.5px solid rgba(245,158,11,.45)}
 .code-help{margin:0;font-size:11px;font-weight:700;color:var(--ink3);line-height:1.5}
 .code-help b{color:var(--ink2)}
 .code-tag{display:inline-block;font-size:10px;font-weight:900;padding:2px 7px;border-radius:6px;background:var(--panel2);color:var(--ink2);border:1px solid var(--line);margin-right:5px;letter-spacing:.02em}
@@ -295,6 +296,7 @@ textarea{resize:vertical;min-height:72px;line-height:1.45}
       <p class="price-warn" id="priceWarn" hidden>
         <span id="priceWarnText"></span>
         <button id="priceGoBtn" type="button">가격표로 바꾸기</button>
+        <button id="priceDismissBtn" type="button" class="ghost">이대로 두기</button>
       </p>
       <p class="sec-title" style="margin-top:2px">방송하는 곳</p>
       <div class="row3" id="platBtns">
@@ -488,9 +490,16 @@ textarea{resize:vertical;min-height:72px;line-height:1.45}
           <button class="btn-opt" id="nukkiBtn" type="button">제품 사진 OFF</button>
         </div>
 
+        <p class="sec-title">어두운 배경에 로고</p>
+        <div class="row2">
+          <button class="btn-opt" id="logoInvertBtn" type="button" aria-pressed="false">로고 밝게 반전 OFF</button>
+          <span class="input-hint" id="logoInvertHint" style="align-self:center;margin:0">네이비·골드/검정/빨강에서 검은 로고가 묻히면 켜세요</span>
+        </div>
+
         <p class="sec-title">카드 안 작은 글씨</p>
         <label class="fld"><span>위쪽 태그 (카드 맨 위)</span><input type="text" id="inBrand" value="60FOCUS LIVE · 오늘만 특가"></label>
         <label class="fld"><span>아래쪽 배지 (카드 맨 아래)</span><input type="text" id="inBadge" value="스토어 알림받기 누르고 쿠폰 받기"></label>
+        <p class="input-hint">비워 두면 아래 배지 박스를 그리지 않아요</p>
 
         <p class="sec-title">화면 안내</p>
         <button class="btn-opt on" id="guideBtn" type="button" aria-pressed="true">가이드 선 보기 ON</button>
@@ -572,6 +581,13 @@ const TEMPLATES = {
 let state = {mode:'cover', plat:'coupang', theme:'creamgreen', bg:'grad', font:'Pretendard', shape:'round', icon:'none', half:'card', logoAlt:'LOGO', logoNukkiOn:true, nukki:false, guides:true, userImg:null, nukkiImg:null, logoImg:null, logoNukki:null, tickets:0, used:[], proUnlocked:false};
 const CODES = {'60F-TEST1':1, '60F-TEST5':5, '60F-TEST10':10, '60F-TEST15':15, '60F-5Q7K2':5, '60F-SJ1207':5};
 state.logoScale = 1;
+state.logoInvert = false;      // 로고 밝게 반전(테마 글자색)
+state.logoInvertAuto = true;   // 테마를 바꿀 때 어두운 테마면 자동 ON
+state.priceWarnHidden = [];    // '이대로 두기'로 닫은 배너 모드
+
+function isDarkTheme(theme){
+  return theme === 'red' || theme === 'black' || theme === 'navy';
+}
 
 // 입력한 줄바꿈을 배너에 그대로 반영한다. (\n 문자를 붙여넣은 경우도 줄바꿈으로 인정)
 function textLines(src, max){
@@ -597,6 +613,9 @@ function saveLocal(){
     localStorage.setItem('sb_pro_icon', state.icon);
     localStorage.setItem('sb_pro_half', state.half);
     localStorage.setItem('sb_pro_logoScale', String(state.logoScale));
+    localStorage.setItem('sb_pro_logoInvert', state.logoInvert ? '1' : '0');
+    localStorage.setItem('sb_pro_logoInvertAuto', state.logoInvertAuto ? '1' : '0');
+    localStorage.setItem('sb_pro_priceWarnHidden', JSON.stringify(state.priceWarnHidden || []));
     localStorage.setItem('sb_pro_tickets', String(state.tickets));
     localStorage.setItem('sb_pro_used', JSON.stringify(state.used));
     localStorage.setItem('sb_pro_pro', state.proUnlocked ? '1' : '0');
@@ -615,6 +634,12 @@ function loadLocal(){
     state.icon = (_ic === 'xmas' || _ic === 'yearend') ? 'newyear' : ((_ic === 'newyear' || _ic === 'winter') ? _ic : 'none');
     state.half = localStorage.getItem('sb_pro_half') || 'card';
     state.logoScale = parseFloat(localStorage.getItem('sb_pro_logoScale') || '1') || 1;
+    const _invAuto = localStorage.getItem('sb_pro_logoInvertAuto');
+    const _inv = localStorage.getItem('sb_pro_logoInvert');
+    state.logoInvertAuto = _invAuto === null ? true : _invAuto === '1';
+    state.logoInvert = state.logoInvertAuto ? isDarkTheme(state.theme) : (_inv === '1');
+    try{ state.priceWarnHidden = JSON.parse(localStorage.getItem('sb_pro_priceWarnHidden') || '[]'); }catch(e){ state.priceWarnHidden = []; }
+    if(!Array.isArray(state.priceWarnHidden)) state.priceWarnHidden = [];
     state.tickets = parseInt(localStorage.getItem('sb_pro_tickets') || '0', 10) || 0;
     state.used = JSON.parse(localStorage.getItem('sb_pro_used') || '[]');
     state.proUnlocked = localStorage.getItem('sb_pro_pro') === '1';
@@ -640,6 +665,24 @@ function makeLogoNukki(img){
     }
   }
   octx.putImageData(id, 0, 0);
+  return oc;
+}
+
+// 반전(테마 글자색)은 반드시 흰 바탕 제거(makeLogoNukki) 뒤에 한다.
+// 그래야 반전된 밝은 로고가 "흰 픽셀"로 오인되어 지워지지 않는다.
+const _logoInvertCache = new WeakMap();
+function makeLogoInvert(src, color){
+  if(!src) return null;
+  const hit = _logoInvertCache.get(src);
+  if(hit && hit.color === color) return hit.canvas;
+  const oc = document.createElement('canvas');
+  oc.width = src.width; oc.height = src.height;
+  const octx = oc.getContext('2d');
+  octx.drawImage(src, 0, 0);
+  octx.globalCompositeOperation = 'source-in';
+  octx.fillStyle = color;
+  octx.fillRect(0, 0, oc.width, oc.height);
+  _logoInvertCache.set(src, {color: color, canvas: oc});
   return oc;
 }
 
@@ -722,12 +765,12 @@ function checkAudit(){
 }
 
 const PRICE_WARN_TEXT = {
-  cover:'지금 고른 [표지]는 가격이 화면에 안 보여요. 할인 전 가격·특가·설명을 같이 보여주려면 [가격표]를 고르세요.',
-  half:'지금 고른 [반배너]는 방송 특가만 보이고 할인 전 가격과 설명은 안 보여요. 다 보여주려면 [가격표]를 고르세요.',
-  deco:'지금 고른 [꾸미기]는 글자 띠만 나오고 가격이 안 보여요. 가격을 넣으려면 [가격표]를 고르세요.',
-  feature:'지금 고른 [특징] 배너는 가격이 안 보여요. 가격까지 넣으려면 [가격표]를 고르세요.',
-  benefit:'지금 고른 [혜택] 배너는 가격이 안 보여요. 가격까지 넣으려면 [가격표]를 고르세요.',
-  review:'지금 고른 [리뷰] 배너는 가격이 안 보여요. 가격까지 넣으려면 [가격표]를 고르세요.'
+  cover:'[표지]는 가격 없이 만드는 배너예요. 가격까지 함께 보여주려면 [가격표]를 고르세요.',
+  half:'[반배너]는 방송 특가만 보이는 배너예요. 할인 전 가격·설명까지 보여주려면 [가격표]를 고르세요.',
+  deco:'[꾸미기]는 글자 띠만 나오는 배너예요. 가격을 넣으려면 [가격표]를 고르세요.',
+  feature:'[특징]은 가격 없이 특징만 보여주는 배너예요. 가격까지 넣으려면 [가격표]를 고르세요.',
+  benefit:'[혜택]은 가격 없이 혜택만 보여주는 배너예요. 가격까지 넣으려면 [가격표]를 고르세요.',
+  review:'[리뷰]는 가격 없이 후기만 보여주는 배너예요. 가격까지 넣으려면 [가격표]를 고르세요.'
 };
 
 function priceWarnSync(){
@@ -736,7 +779,8 @@ function priceWarnSync(){
   const btn = document.getElementById('priceGoBtn');
   if(!box) return;
   const msg = PRICE_WARN_TEXT[state.mode] || '';
-  box.hidden = !msg;
+  const dismissed = (state.priceWarnHidden || []).includes(state.mode);
+  box.hidden = !msg || dismissed;
   if(tx) tx.textContent = msg;
   if(btn) btn.textContent = '가격표로 바꾸기';
 }
@@ -788,7 +832,11 @@ function drawProductPhoto(cx, cy, s, th){
 }
 
 function drawTopLogo(sc, W, th, F){
-  const src = state.logoNukkiOn ? (state.logoNukki || state.logoImg) : state.logoImg;
+  // 처리 순서: ① 흰 바탕 자동 제거 → ② 어두운 테마에서 밝게 반전(테마 글자색)
+  let src = state.logoNukkiOn ? (state.logoNukki || state.logoImg) : state.logoImg;
+  if(src && state.logoInvert){
+    src = makeLogoInvert(src, th.topInk || '#FFFFFF');
+  }
   const ls = Math.min(2, Math.max(0.5, parseFloat(state.logoScale) || 1));
   const cx = state.plat === 'naver' ? (W * 0.54) : (W * 0.5);
   // 크게 키울수록 중심을 살짝 위로 올려 아래 흰 카드(18.5% = 355)와 겹치지 않게 한다.
@@ -1066,80 +1114,110 @@ function render(){
   // 풀배너 공통 큰 흰 카드 프레임 (18.5% = y=355부터 시작해 상단 로고 자리 완전 보호)
   drawCardBox(116*sc, 355*sc, 848*sc, 1145*sc, 42);
 
-  // 카드 상단 태그 알약 + 큰 제목
+  // 카드 상단 태그 알약 + 큰 제목 (태그는 글자 길이에 맞춰 알약 폭 조절 — 긴 태그도 안 갑갑하게)
+  ctx.font = `800 ${Math.round(27*sc)}px ${F}`;
+  const brandPillW = Math.min(680, Math.max(380, (brand ? ctx.measureText(brand).width : 0) / sc + 96));
   ctx.fillStyle = th.acc;
-  rrect(260*sc, 396*sc, 560*sc, 58*sc, 29*sc);
+  rrect(W/2 - brandPillW/2*sc, 396*sc, brandPillW*sc, 58*sc, 29*sc);
   ctx.fill();
   ctx.fillStyle = th.pillInk;
-  ctx.font = `800 ${Math.round(27*sc)}px ${F}`;
-  ctx.fillText(brand, W/2, 425*sc, 500*sc);
+  ctx.fillText(brand, W/2, 425*sc, (brandPillW - 84)*sc);
 
   ctx.fillStyle = th.ink;
   ctx.font = `800 ${Math.round(titleSize*sc)}px ${F}`;
   drawLines(titleLines, W/2, titleTop*sc, titleLh*sc, 740*sc);
 
-  if(state.mode === 'cover'){
-    drawProductPhoto(W/2, 910*sc, 510*sc, th);
+  // 제목 줄 수에 맞춰 부제목·아래 내용의 시작 높이를 동적으로 내린다 (2·3줄 제목 겹침 0)
+  const titleBottom = titleTop + Math.max(0, titleLines.length - 1) * titleLh + titleSize * 0.5;
+  const subY = Math.max(615, titleBottom + 34);
+  const badgeOn = !!badge;
+  const contentBottom = badgeOn ? 1326 : 1440;   // 배지가 없으면 카드 아래 여백까지 크게 쓴다
 
+  function drawBottomBadge(){
+    if(!badgeOn) return;   // 배지 글자를 비우면 알약 박스 자체를 그리지 않는다
+    ctx.textAlign = 'center';
     ctx.fillStyle = th.acc;
-    rrect(170*sc, 1345*sc, 740*sc, 86*sc, 43*sc);
+    rrect(170*sc, 1358*sc, 740*sc, 86*sc, 43*sc);
     ctx.fill();
     ctx.fillStyle = th.pillInk;
     ctx.font = `800 ${Math.round(31*sc)}px ${F}`;
-    ctx.fillText(badge, W/2, 1388*sc, 680*sc);
+    ctx.fillText(badge, W/2, 1401*sc, 680*sc);
+  }
+
+  if(state.mode === 'cover'){
+    // 상품 사진: 제목 아래 ~ 배지 위(배지가 없으면 카드 아래 여백까지) 크게 배치
+    const photoTop = titleBottom + 26;
+    const photoBottom = contentBottom;
+    const ps = Math.min(660, photoBottom - photoTop);
+    drawProductPhoto(W/2, (photoTop + photoBottom)/2*sc, ps*sc, th);
+    drawBottomBadge();
   }
   else if(state.mode === 'price'){
     const hasPrice = !!(orig || sale);
     if(!hasPrice){
       // 가격을 비워 둔 경우: 빈 공간을 남기지 않고 사진을 크게, 설명을 가운데로
-      drawProductPhoto(W/2, 880*sc, 470*sc, th);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = th.ink;
-      ctx.font = `700 ${Math.round(32*sc)}px ${F}`;
-      drawLines(bodyLines.slice(0,3), W/2, 1180*sc, 50*sc, 760*sc);
+      const bLines = bodyLines.slice(0,3);
+      const bodyTop = bLines.length ? 1170 : contentBottom;
+      const photoTop = titleBottom + 26;
+      const photoBottom = bLines.length ? (bodyTop - 26) : contentBottom;
+      const ps = Math.min(540, photoBottom - photoTop);
+      drawProductPhoto(W/2, (photoTop + photoBottom)/2*sc, ps*sc, th);
+      if(bLines.length){
+        ctx.textAlign = 'center';
+        ctx.fillStyle = th.ink;
+        ctx.font = `700 ${Math.round(32*sc)}px ${F}`;
+        drawLines(bLines, W/2, bodyTop*sc, 50*sc, 760*sc);
+      }
     }else{
-      drawProductPhoto(326*sc, 830*sc, 300*sc, th);
+      // 상품 사진 확대(300 → 400) + 왼쪽 사진 / 오른쪽 가격 나란히, 설명은 아래 가운데
+      const bodyLh = 52;
+      const bodyBlockH = bodyLines.length ? ((bodyLines.length - 1)*bodyLh + 30) : 0;
+      const groupTopMin = titleBottom + 24;
+      const availH = contentBottom - groupTopMin;
+      const ps = Math.min(400, Math.max(260, availH - (bodyBlockH ? 34 : 0) - bodyBlockH));
+      const groupH = ps + (bodyBlockH ? 34 : 0) + bodyBlockH;
+      const groupTop = groupTopMin + Math.max(0, (availH - groupH)/2);
+      const pcy = groupTop + ps/2;
+      const priceX = 592, priceMaxW = 328;
+      drawProductPhoto(160*sc + ps*sc/2, pcy*sc, ps*sc, th);
 
       ctx.textAlign = 'left';
       if(orig && sale){
         ctx.fillStyle = th.sub;
         ctx.font = `700 ${Math.round(33*sc)}px ${F}`;
-        ctx.fillText(orig, 500*sc, 765*sc);
+        ctx.fillText(orig, priceX*sc, (pcy - 58)*sc, priceMaxW*sc);
         const ow = ctx.measureText(orig).width;
         ctx.strokeStyle = th.sub; ctx.lineWidth = 3*sc;
-        ctx.beginPath(); ctx.moveTo(496*sc, 765*sc); ctx.lineTo(504*sc + ow, 765*sc); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo((priceX-4)*sc, (pcy - 58)*sc); ctx.lineTo((priceX+4)*sc + ow, (pcy - 58)*sc); ctx.stroke();
       }
 
       ctx.fillStyle = th.acc2;
-      ctx.font = `900 ${Math.round(74*sc)}px ${F}`;
+      ctx.font = `900 ${Math.round(70*sc)}px ${F}`;
       if(sale){
-        ctx.fillText(sale, 500*sc, 860*sc, 390*sc);
+        ctx.fillText(sale, priceX*sc, (pcy + (orig ? 44 : 2))*sc, priceMaxW*sc);
       }else if(orig){
         // 할인 전 가격만 채운 경우에도 그 가격을 크게 보여 준다.
-        ctx.fillText(orig, 500*sc, 860*sc, 390*sc);
+        ctx.fillText(orig, priceX*sc, (pcy + 2)*sc, priceMaxW*sc);
       }
 
-      ctx.textAlign = 'center';
-      ctx.fillStyle = th.ink;
-      ctx.font = `700 ${Math.round(30*sc)}px ${F}`;
-      drawLines(bodyLines, W/2, 1055*sc, 52*sc, 720*sc);
+      if(bodyLines.length){
+        ctx.textAlign = 'center';
+        ctx.fillStyle = th.ink;
+        ctx.font = `700 ${Math.round(30*sc)}px ${F}`;
+        drawLines(bodyLines, W/2, (groupTop + ps + 34 + 15)*sc, bodyLh*sc, 720*sc);
+      }
     }
-
-    ctx.fillStyle = th.acc;
-    rrect(170*sc, 1345*sc, 740*sc, 86*sc, 43*sc);
-    ctx.fill();
-    ctx.fillStyle = th.pillInk;
-    ctx.font = `800 ${Math.round(31*sc)}px ${F}`;
-    ctx.fillText(badge, W/2, 1388*sc, 680*sc);
+    drawBottomBadge();
   }
   else if(state.mode === 'feature'){
     ctx.fillStyle = th.acc2;
     ctx.font = `800 ${Math.round(29*sc)}px ${F}`;
-    ctx.fillText('✔ CHECK POINT · 상품 핵심 특징', W/2, 615*sc);
+    ctx.fillText('✔ CHECK POINT · 상품 핵심 특징', W/2, subY*sc);
 
     const fLines = bodyLines.length ? bodyLines : ['핵심 특징 1줄을 입력하세요', '핵심 특징 2줄을 입력하세요', '핵심 특징 3줄을 입력하세요'];
     const n = fLines.length;
-    const areaTop = 665*sc, areaH = 650*sc, gap = Math.max(18*sc, (32 - n*3)*sc);
+    const areaTop = (subY + 50)*sc, areaBottom = contentBottom*sc;
+    const areaH = areaBottom - areaTop, gap = Math.max(16*sc, (32 - n*3)*sc);
     const boxH = Math.min(180*sc, (areaH - gap*(n-1)) / n);
     const totalH = boxH*n + gap*(n-1);
     const startY = areaTop + (areaH - totalH)/2;
@@ -1161,21 +1239,17 @@ function render(){
       ctx.textAlign = 'center';
     });
 
-    ctx.fillStyle = th.acc;
-    rrect(170*sc, 1345*sc, 740*sc, 86*sc, 43*sc);
-    ctx.fill();
-    ctx.fillStyle = th.pillInk;
-    ctx.font = `800 ${Math.round(31*sc)}px ${F}`;
-    ctx.fillText(badge, W/2, 1388*sc, 680*sc);
+    drawBottomBadge();
   }
   else if(state.mode === 'benefit'){
     ctx.fillStyle = th.acc2;
     ctx.font = `800 ${Math.round(29*sc)}px ${F}`;
-    ctx.fillText('★ 오늘 방송 단독 혜택', W/2, 615*sc);
+    ctx.fillText('★ 오늘 방송 단독 혜택', W/2, subY*sc);
 
     const bLines = bodyLines.length ? bodyLines : ['알림받기 쿠폰 즉시 할인', '방송 중 구매 시 사은품 증정', '전 상품 무료배송 출발'];
     const n = bLines.length;
-    const areaTop = 665*sc, areaH = 650*sc, gap = Math.max(18*sc, (32 - n*3)*sc);
+    const areaTop = (subY + 50)*sc, areaBottom = contentBottom*sc;
+    const areaH = areaBottom - areaTop, gap = Math.max(16*sc, (32 - n*3)*sc);
     const boxH = Math.min(180*sc, (areaH - gap*(n-1)) / n);
     const totalH = boxH*n + gap*(n-1);
     const startY = areaTop + (areaH - totalH)/2;
@@ -1199,21 +1273,17 @@ function render(){
       ctx.textAlign = 'center';
     });
 
-    ctx.fillStyle = th.acc;
-    rrect(170*sc, 1345*sc, 740*sc, 86*sc, 43*sc);
-    ctx.fill();
-    ctx.fillStyle = th.pillInk;
-    ctx.font = `800 ${Math.round(31*sc)}px ${F}`;
-    ctx.fillText(badge, W/2, 1388*sc, 680*sc);
+    drawBottomBadge();
   }
   else if(state.mode === 'review'){
     ctx.fillStyle = th.acc2;
     ctx.font = `800 ${Math.round(29*sc)}px ${F}`;
-    ctx.fillText('★ 실제 구매 고객 후기', W/2, 615*sc);
+    ctx.fillText('★ 실제 구매 고객 후기', W/2, subY*sc);
 
     const rLines = bodyLines.length ? bodyLines : ['실제 구매자 후기를 입력해 주세요', '두 번째 후기 줄을 입력해 주세요', '세 번째 후기 줄을 입력해 주세요'];
     const n = rLines.length;
-    const areaTop = 665*sc, areaH = 650*sc, gap = Math.max(18*sc, (32 - n*3)*sc);
+    const areaTop = (subY + 50)*sc, areaBottom = contentBottom*sc;
+    const areaH = areaBottom - areaTop, gap = Math.max(16*sc, (32 - n*3)*sc);
     const boxH = Math.min(190*sc, (areaH - gap*(n-1)) / n);
     const totalH = boxH*n + gap*(n-1);
     const startY = areaTop + (areaH - totalH)/2;
@@ -1233,12 +1303,7 @@ function render(){
       ctx.textAlign = 'center';
     });
 
-    ctx.fillStyle = th.acc;
-    rrect(170*sc, 1345*sc, 740*sc, 86*sc, 43*sc);
-    ctx.fill();
-    ctx.fillStyle = th.pillInk;
-    ctx.font = `800 ${Math.round(31*sc)}px ${F}`;
-    ctx.fillText(badge, W/2, 1388*sc, 680*sc);
+    drawBottomBadge();
   }
 
 }
@@ -1261,6 +1326,18 @@ function syncUI(){
   const nb = document.getElementById('nukkiBtn');
   nb.classList.toggle('on', state.nukki);
   nb.textContent = state.nukki ? '제품 사진 ON' : '제품 사진 OFF';
+  const lib = document.getElementById('logoInvertBtn');
+  if(lib){
+    lib.classList.toggle('on', !!state.logoInvert);
+    lib.setAttribute('aria-pressed', state.logoInvert ? 'true' : 'false');
+    lib.textContent = state.logoInvert ? '로고 밝게 반전 ON' : '로고 밝게 반전 OFF';
+  }
+  const lih = document.getElementById('logoInvertHint');
+  if(lih){
+    lih.textContent = state.logoInvert
+      ? '로고를 테마 글자색으로 반전했어요 (흰 바탕 제거 다음에 반전)'
+      : '네이비·골드/검정/빨강에서 검은 로고가 묻히면 켜세요 (테마 글자색으로 반전)';
+  }
   const platNames = {coupang:'쿠팡라이브 사이즈', naver:'네이버 사이즈', kakao:'카카오 사이즈'};
   document.getElementById('specTag').textContent = platNames[state.plat] || '쿠팡라이브 사이즈';
   document.getElementById('bgWrap').style.display = (state.mode === 'half' || state.mode === 'deco') ? 'none' : 'grid';
@@ -1339,6 +1416,7 @@ function applyTemplate(key){
     overwrite = window.confirm('작성 중인 문구가 있습니다.\n\n지금 쓴 제목·가격·설명을 새 업종 예시로 덮어쓸까요?\n\n[확인] 새 예시로 덮어쓰기 / [취소] 지금 쓴 글 그대로 두기(색·글씨만 변경)');
   }
   state.theme = t.theme; state.plat = t.plat; state.font = t.font;
+  if(state.logoInvertAuto) state.logoInvert = isDarkTheme(t.theme);
   state.shape = t.shape; state.bg = t.bg; state.icon = t.icon; state.mode = t.mode;
   if(overwrite){
     document.getElementById('inBrand').value = t.brand;
@@ -1379,7 +1457,9 @@ document.querySelectorAll('[data-plat]').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('themeBtns').onclick = e=>{
   const b = e.target.closest('[data-theme]'); if(!b) return;
-  state.theme = b.dataset.theme; saveLocal(); syncUI();
+  state.theme = b.dataset.theme;
+  if(state.logoInvertAuto) state.logoInvert = isDarkTheme(state.theme);
+  saveLocal(); syncUI();
 };
 document.getElementById('bgBtns').onclick = e=>{
   const b = e.target.closest('[data-bg]'); if(!b) return;
@@ -1418,6 +1498,12 @@ document.getElementById('logoNukkiBtn').onclick = ()=>{
   }
   syncUI();
 };
+document.getElementById('logoInvertBtn').onclick = ()=>{
+  state.logoInvert = !state.logoInvert;
+  state.logoInvertAuto = false;   // 직접 켜고 끄면 테마 따라 자동으로 바뀌지 않는다
+  saveLocal(); syncUI();
+  toast(state.logoInvert ? '로고를 테마 글자색으로 반전했어요' : '로고 반전을 껐어요');
+};
 document.getElementById('nukkiBtn').onclick = ()=>{
   state.nukki = !state.nukki;
   if(state.nukki && state.userImg && !state.nukkiImg){
@@ -1440,6 +1526,32 @@ document.getElementById('priceGoBtn').onclick = ()=>{
   saveLocal(); syncUI();
   toast('가격표로 바뀄어요 · 사진·가격·설명을 넣어 보세요');
 };
+document.getElementById('priceDismissBtn').onclick = ()=>{
+  if(!Array.isArray(state.priceWarnHidden)) state.priceWarnHidden = [];
+  if(!state.priceWarnHidden.includes(state.mode)) state.priceWarnHidden.push(state.mode);
+  saveLocal(); syncUI();
+  toast('알겠어요 · 이 배너 종류에서는 가격 안내를 다시 띄우지 않아요');
+};
+
+// 저장 파일명: 60focus_<platform>_<mode>_<제목 일부>.png 로 구분한다.
+function makeSaveFileName(){
+  const rawTitle = (document.getElementById('inTitle').value || '')
+    .replace(/\r\n?/g, '\n').replace(/\\r\\n|\\n/g, '\n');
+  let safe = rawTitle.split('\n').map(s=>s.trim()).filter(Boolean).join('_')
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '')
+    .replace(/\s+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^[._]+|[._]+$/g, '');
+  safe = Array.from(safe).slice(0, 24).join('').replace(/[._]+$/g, '');
+  if(!safe){
+    safe = (document.getElementById('inBrand').value || '').trim()
+      .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '').replace(/\s+/g, '_').replace(/_+/g, '_')
+      .replace(/^[._]+|[._]+$/g, '');
+    safe = Array.from(safe).slice(0, 16).join('').replace(/[._]+$/g, '');
+  }
+  return `60focus_${state.plat}_${state.mode}${safe ? '_' + safe : ''}.png`;
+}
 
 document.getElementById('stageToggle').onclick = ()=>{
   const st = document.querySelector('.stage');
@@ -1605,7 +1717,7 @@ document.getElementById('dlBtn').onclick = ()=>{
     document.getElementById('ticketIn').focus();
     return;
   }
-  const fileName = `60focus_${state.plat}_${state.mode}.png`;
+  const fileName = makeSaveFileName();
   let spent = false;
   const finish = ()=>{
     if(spent) return;
@@ -1613,7 +1725,7 @@ document.getElementById('dlBtn').onclick = ()=>{
     state.tickets -= 1;
     saveLocal();
     syncUI();
-    toast('저장했어요! 사진첩을 확인해 보세요');
+    toast('저장했어요! PC는 다운로드 폴더, 휴대폰은 사진첩을 확인해 보세요');
   };
   const trigger = (href, isBlob)=>{
     const a = document.createElement('a');
