@@ -738,6 +738,22 @@
 
   }
 
+  /* 1월 신년 이벤트 슬림 배너 (live-jan) */
+  .jan-bar{display:block;background:#0E0E10;color:#F4F1EA;border-bottom:1px solid #0E0E10}
+  .jan-bar .jan-in{display:flex;align-items:center;justify-content:center;gap:9px;min-height:38px;padding:7px 16px;font-size:13px;font-weight:500;letter-spacing:.005em;line-height:1.35;white-space:nowrap}
+  .jan-bar .jan-dot{flex:none;width:6px;height:6px;border-radius:50%;background:#E8432E;box-shadow:0 0 0 3px rgba(232,67,46,.16)}
+  .jan-bar .jan-k{color:rgba(244,241,234,.74)}
+  .jan-bar .jan-dash{color:rgba(244,241,234,.3)}
+  .jan-bar .jan-offer{color:#fff;font-weight:700}
+  .jan-bar .jan-arrow{flex:none;color:#E8432E;font-weight:600;transition:transform .2s ease}
+  .jan-bar:hover .jan-arrow,.jan-bar:focus-visible .jan-arrow{transform:translateX(3px)}
+  .jan-bar:hover .jan-k{color:rgba(244,241,234,.92)}
+  .jan-bar:focus-visible{outline:2px solid var(--gold-lt);outline-offset:-2px}
+  @media (max-width:760px){
+    .jan-bar .jan-in{gap:7px;min-height:34px;padding:6px 12px;font-size:clamp(10.5px,3.08vw,12px)}
+    .jan-bar .jan-dot{width:5px;height:5px;box-shadow:0 0 0 2.5px rgba(232,67,46,.16)}
+  }
+
 </style>
 </head>
 <body>
@@ -765,6 +781,15 @@
 </header>
 
 <main>
+  <!-- 1월 신년 이벤트 슬림 배너 -->
+  <a class="jan-bar" href="./live-jan/">
+    <span class="jan-in">
+      <span class="jan-dot" aria-hidden="true"></span>
+      <span class="jan-txt"><span class="jan-k">2027 · 1월 신년 이벤트</span><span class="jan-dash" aria-hidden="true"> — </span><span class="jan-offer">라이브 1회 + 숏폼 35만 원부터</span></span>
+      <span class="jan-arrow" aria-hidden="true">→</span>
+    </span>
+  </a>
+
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
