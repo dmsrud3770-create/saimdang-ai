@@ -738,20 +738,22 @@
 
   }
 
-  /* 1월 신년 이벤트 슬림 배너 (live-jan) */
-  .jan-bar{display:block;background:#0E0E10;color:#F4F1EA;border-bottom:1px solid #0E0E10}
-  .jan-bar .jan-in{display:flex;align-items:center;justify-content:center;gap:9px;min-height:38px;padding:7px 16px;font-size:13px;font-weight:500;letter-spacing:.005em;line-height:1.35;white-space:nowrap}
-  .jan-bar .jan-dot{flex:none;width:6px;height:6px;border-radius:50%;background:#E8432E;box-shadow:0 0 0 3px rgba(232,67,46,.16)}
-  .jan-bar .jan-k{color:rgba(244,241,234,.74)}
-  .jan-bar .jan-dash{color:rgba(244,241,234,.3)}
-  .jan-bar .jan-offer{color:#fff;font-weight:700}
-  .jan-bar .jan-arrow{flex:none;color:#E8432E;font-weight:600;transition:transform .2s ease}
+  /* 1월 신년 이벤트 프로모션 배너 (live-jan) */
+  .jan-bar{display:block;background:#E8432E;color:#FFFFFF;border-bottom:1px solid rgba(0,0,0,.08);transition:background .2s ease}
+  .jan-bar:hover{background:#D6371F}
+  .jan-bar .jan-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:14px;width:min(1140px,calc(100% - 48px));margin:0 auto;padding:16px 0}
+  .jan-bar .jan-k{justify-self:start;display:inline-block;padding:3px 10px;border-radius:999px;background:#FFFFFF;color:#E8432E;font-size:11px;font-weight:800;line-height:1.35;letter-spacing:.01em;white-space:nowrap}
+  .jan-bar .jan-offer{color:#FFFFFF;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+  .jan-bar .jan-cta{justify-self:end;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1.5px solid rgba(255,255,255,.9);border-radius:999px;color:#FFFFFF;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;transition:background .2s ease,color .2s ease}
+  .jan-bar .jan-arrow{color:inherit;font-weight:800;transition:transform .2s ease}
   .jan-bar:hover .jan-arrow,.jan-bar:focus-visible .jan-arrow{transform:translateX(3px)}
-  .jan-bar:hover .jan-k{color:rgba(244,241,234,.92)}
-  .jan-bar:focus-visible{outline:2px solid var(--gold-lt);outline-offset:-2px}
+  .jan-bar:hover .jan-cta,.jan-bar:focus-visible .jan-cta{background:#FFFFFF;color:#D6371F}
+  .jan-bar:focus-visible{outline:2px solid #FFFFFF;outline-offset:-3px}
   @media (max-width:760px){
-    .jan-bar .jan-in{gap:7px;min-height:34px;padding:6px 12px;font-size:clamp(10.5px,3.08vw,12px)}
-    .jan-bar .jan-dot{width:5px;height:5px;box-shadow:0 0 0 2.5px rgba(232,67,46,.16)}
+    .jan-bar .jan-in{grid-template-columns:1fr auto;grid-template-areas:"tag cta" "offer offer";row-gap:6px;column-gap:10px;width:auto;padding:14px 16px}
+    .jan-bar .jan-k{grid-area:tag}
+    .jan-bar .jan-cta{grid-area:cta;padding:5px 11px;font-size:12px}
+    .jan-bar .jan-offer{grid-area:offer;font-size:16px}
   }
 
 </style>
@@ -781,12 +783,12 @@
 </header>
 
 <main>
-  <!-- 1월 신년 이벤트 슬림 배너 -->
+  <!-- 1월 신년 이벤트 프로모션 배너 -->
   <a class="jan-bar" href="./live-jan/">
     <span class="jan-in">
-      <span class="jan-dot" aria-hidden="true"></span>
-      <span class="jan-txt"><span class="jan-k">2027 · 1월 신년 이벤트</span><span class="jan-dash" aria-hidden="true"> — </span><span class="jan-offer">라이브 1회 + 숏폼 35만 원부터</span></span>
-      <span class="jan-arrow" aria-hidden="true">→</span>
+      <span class="jan-k">2027 · 1월 신년 이벤트</span>
+      <span class="jan-offer">라이브 1회 + 숏폼 35만 원부터</span>
+      <span class="jan-cta">자세히 보기 <span class="jan-arrow" aria-hidden="true">→</span></span>
     </span>
   </a>
 
