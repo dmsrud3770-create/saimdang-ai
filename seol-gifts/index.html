@@ -385,7 +385,7 @@ button{font-family:inherit}
       <div><strong>23</strong><span>후기 검증</span></div>
       <div><strong id="kpiSaved">0</strong><span>내가 찜한 선물</span></div>
     </div>
-    <a class="store-btn" href="https://influencers.coupang.com/s/saimdang">스토어에서 한 번에 보기 <span>›</span></a>
+    <a class="store-btn" href="https://dmsrud3770-create.github.io/saimdang-ai/go/saimdang/?c=seol_gifts">스토어에서 한 번에 보기 <span>›</span></a>
   </header>
 
   <section class="trust" aria-label="신뢰 기준">
@@ -518,7 +518,7 @@ button{font-family:inherit}
 
 <div class="sticky-bar" role="region" aria-label="쿠팡 인플루언서 스토어">
   <div class="sticky-inner">
-    <a class="sticky-store" href="https://influencers.coupang.com/s/saimdang">스토어에서 한 번에 보기 <span>›</span></a>
+    <a class="sticky-store" href="https://dmsrud3770-create.github.io/saimdang-ai/go/saimdang/?c=seol_gifts">스토어에서 한 번에 보기 <span>›</span></a>
   </div>
 </div>
 <div class="toast" id="toast" aria-live="polite"></div>
@@ -829,6 +829,10 @@ render();
       send('store_click', { channel: CHANNEL, destination: 'coupang_store', link_domain: h, link_url: href });
       return;
     }
+    // 스토어 추적 링크(/go/saimdang/?c=...)는 경유 페이지가 store_click(channel=?c)을 보내므로 여기서 중복 전송하지 않는다.
+    var path = '';
+    try { path = new URL(a.href, location.href).pathname.toLowerCase(); } catch (e) { path = ''; }
+    if (path.indexOf('/go/saimdang') !== -1) return;
     if (/(^|\.)coupang\.com$/.test(h)) {
       var trackId = a.getAttribute('data-track-id') || '';
       var item = a.getAttribute('data-snack-id') || a.getAttribute('data-gift-id') || '';
